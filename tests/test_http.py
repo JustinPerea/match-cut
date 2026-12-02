@@ -21,3 +21,26 @@ def test_user_agent_is_generic(monkeypatch):
     monkeypatch.delenv("MATCH_CUT_CONTACT", raising=False)
     ua = http.user_agent()
     assert ua.startswith("match-cut/") and "@" not in ua and "python-requests" not in ua
+
+
+def test_check_peer_refuses_private(monkeypatch):
+    class Sock:
+        def getpeername(self):
+            return ("127.0.0.1", 443)
+
+    class Conn:
+        sock = Sock()
+
+    class Raw:
+        connection = Conn()
+
+    class R:
+        raw = Raw()
+        url = "https://example.org/x"
+        is_redirect = False
+
+        def close(self):
+            pass
+
+    with pytest.raises(http.UnsafeUrl):
+        http.check_peer(R())

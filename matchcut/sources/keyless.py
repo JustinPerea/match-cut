@@ -153,6 +153,11 @@ def commons_search(client: Client, query: str, limit: int) -> list[Candidate]:
         for pid, pg in (data.get("query") or {}).get("pages", {}).items():
             if "categories" in pg and pid in pages:
                 pages[pid].setdefault("categories", []).extend(pg["categories"])
+    else:
+        if "clcontinue" in (data.get("continue") or {}):
+            # Paging did not finish: some category lists are partial. Fail closed.
+            for pg in pages.values():
+                pg.pop("categories", None)
     return commons_parse_search({"query": {"pages": pages}}, query)[:limit]
 
 

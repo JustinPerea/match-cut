@@ -53,6 +53,23 @@ def check_url(url: str) -> None:
             raise UnsafeUrl(f"refusing {u.hostname}: resolves to non-public address {ip}")
 
 
+def check_peer(r: requests.Response) -> None:
+    """Re-check the address the socket actually connected to. check_url resolves
+    the name before connecting; a DNS answer that changes between the two
+    (rebinding) is caught here, before the body is read."""
+    conn = getattr(r.raw, "connection", None)
+    sock = getattr(conn, "sock", None) if conn else None
+    if sock is None:
+        if r.is_redirect:
+            return  # empty body, connection already released; the target is checked on the next hop
+        r.close()
+        raise UnsafeUrl(f"{urlparse(r.url).hostname}: cannot confirm the connected address")
+    ip = ipaddress.ip_address(sock.getpeername()[0].split("%")[0])
+    if not ip.is_global:
+        r.close()
+        raise UnsafeUrl(f"{urlparse(r.url).hostname}: connected to non-public address {ip}")
+
+
 class RateLimited(Exception):
     """The source refused us (429 or a CAPTCHA page). Stop calling it this run."""
 
@@ -98,10 +115,13 @@ class Client:
     def _get(self, url: str, **kw) -> requests.Response:
         """GET with redirects followed by hand, so every hop passes check_url.
         Errors name the host and status only: never the URL, which can carry a key."""
+        origin = urlparse(url).hostname
+        kw["stream"] = True  # read the peer address before any body is read
         for _ in range(6):
             check_url(url)
             self._wait(url)
             r = self.s.get(url, allow_redirects=False, timeout=self.timeout, **kw)
+            check_peer(r)
             if r.is_redirect or r.status_code in (301, 302, 303, 307, 308):
                 loc = r.headers.get("location")
                 r.close()
@@ -109,6 +129,10 @@ class Client:
                     raise HttpError(f"{urlparse(url).hostname}: redirect without a location")
                 url = urljoin(url, loc)
                 kw.pop("params", None)  # the redirect target carries its own query
+                if urlparse(url).hostname != origin and kw.get("headers"):
+                    # Never carry a key to another host.
+                    kw["headers"] = {k: v for k, v in kw["headers"].items()
+                                     if k.lower() not in ("x-api-key", "authorization", "cookie")}
                 continue
             return r
         raise HttpError(f"{urlparse(url).hostname}: too many redirects")
@@ -125,7 +149,7 @@ class Client:
 
     def download(self, url: str, dest: str, max_bytes: int = 30_000_000) -> int:
         """Stream an image to dest. Refuses non-image responses and oversized files."""
-        with self._get(url, stream=True) as r:
+        with self._get(url) as r:
             host = urlparse(r.url).hostname
             if r.status_code == 429:
                 raise RateLimited(f"{host}: HTTP 429")
