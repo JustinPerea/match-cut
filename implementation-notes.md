@@ -30,8 +30,15 @@ Built 2026-12-02 from `BRIEF.md`.
   Before this, a Hough-path medal landed 6.4 px off target; after it, the worst cut
   in the example is 1.5 px.
 - **Round-trip gate in render.** Each aligned frame is detected again and rejected
-  if it is more than 4 px off. This caught a plate's inner well (85 px off), a coin
-  photographed at an angle (17 px), and coin pairs.
+  if centre or size is off by more than 1.6% of the target radius. Before the
+  least-squares refit it caught a plate's inner well (85 px off), an oblique coin
+  (17 px) and coin pairs. After the refit, one inner-well plate (#27) passed both
+  the gate and verify, because the detector finds the same wrong circle every
+  time. Only the contact sheet showed it. The gate and verify share one detector,
+  so neither can catch a stable wrong detection.
+- **Tolerances are relative.** Verify allows 2.5% of the target radius. A fixed
+  6 px failed a well-centred 1:1 medal whose drop shadow merges with its rim
+  (8.1 px on a 378 px radius).
 - **Fill.** The default `smear` replicates the photo border and blurs it, and the
   photo edge fades over 4% of the short side. A flat median colour (`border`) left
   visible panels on gradient backdrops.
@@ -40,6 +47,19 @@ Built 2026-12-02 from `BRIEF.md`.
   last-image duration problem.
 - **Duplicates.** Correlation of 32×32 grey thumbnails ≥ 0.97. A 16×16 average hash
   merged different coins on the same black backdrop.
+- **Commons licence.** `extmetadata.License` reports one template. Three 2023
+  Polish medal photos reported `pd` (from `{{polishsymbol}}`) while the page also
+  had `{{self|cc-by-sa-4.0}}`. Two of them were in the first example render. The
+  rule now also rejects any hidden licence category for CC BY, CC BY-SA, GFDL,
+  FAL, GPL or OGL, and rejects a file when its categories were not fetched.
+- **Large images on demand.** Search fetches web sizes (AIC asks for 843 px on
+  bulk downloads). Render fetches the larger image only for a candidate that would
+  otherwise need more than 2x upscaling. 9:16 went from 5 usable cuts to 12.
+- **Network safety.** Image URLs come from third-party metadata. Every request and
+  redirect hop must be https to a publicly routable address. Keys go in an
+  `X-Api-Key` header (api.data.gov's developer manual documents it; Europeana
+  answered "API key is invalid" to a header-only request, so it reads the header).
+  Logged errors are redacted.
 - **Licence allowlists** are exact per source (`matchcut/licence.py`). LoC accepts
   only an explicit "Public domain" advisory, so it yields close to nothing.
   Loosening that is Justin's call.
@@ -58,11 +78,12 @@ Built 2026-12-02 from `BRIEF.md`.
 
 - LoC: never live-tested past the block; its parser is tested on hand-built items
   shaped like the live response seen before the block.
-- Smithsonian and Europeana: no keys exist, so their fixtures are docs-derived and
-  labelled that way.
+- Smithsonian: parser tested on a response recorded with api.data.gov's public
+  `DEMO_KEY`; never run through the full pipeline.
+- Europeana: no key, so its fixture is docs-derived and labelled that way.
 - Square shape: unit-tested on synthetic images. On real images (queries tile and
   quilt; Met, AIC, CMA) 1 of 35 passed, so it cannot make a video yet. Tiles and
   quilts are mostly photographed edge to edge or are rectangles.
-- 1:1 and 9:16 renders: alignment maths is unit-tested for all three aspects, but
-  only 16:9 was rendered end to end.
+- 1:1 and 9:16 were rendered and verified once each (12 cuts, worst 3.7 px at 9:16),
+  but only the 16:9 example is kept.
 - A vision-model fallback is not built.

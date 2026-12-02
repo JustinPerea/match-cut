@@ -10,27 +10,13 @@
   "cuts": 12,
   "size": 0.7,
   "crf": 22,
-  "bytes": 1529506,
+  "bytes": 1383567,
   "target": {
     "cx": 640.0,
     "cy": 360.0,
     "size_px": 251.99999999999997
   },
   "items": [
-    {
-      "index": 62,
-      "id": "commons:132623789",
-      "source": "commons",
-      "title": "2023 Medal 550-lecie Hrabstwa Kłodzkiego (2)",
-      "creator": "Jacek Halicki",
-      "date": "2023-06-03 11:26:59",
-      "institution": "Wikimedia Commons",
-      "source_url": "https://commons.wikimedia.org/wiki/File:2023_Medal_550-lecie_Hrabstwa_K%C5%82odzkiego_(2).jpg",
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/2023_Medal_550-lecie_Hrabstwa_K%C5%82odzkiego_%282%29.jpg/1920px-2023_Medal_550-lecie_Hrabstwa_K%C5%82odzkiego_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "rights": "Public domain (Wikimedia Commons License=pd)",
-      "start_s": 0.0,
-      "duration_s": 0.433
-    },
     {
       "index": 23,
       "id": "aic:78584",
@@ -42,6 +28,20 @@
       "source_url": "https://www.artic.edu/artworks/78584",
       "image_url": "https://www.artic.edu/iiif/2/58758ade-f2bf-d1aa-2563-e134b23343b5/full/843,/0/default.jpg",
       "rights": "Public domain (Art Institute of Chicago, is_public_domain=true)",
+      "start_s": 0.0,
+      "duration_s": 0.433
+    },
+    {
+      "index": 14,
+      "id": "met:59868",
+      "source": "met",
+      "title": "Plate",
+      "creator": "Japan",
+      "date": "mid-19th century",
+      "institution": "The Metropolitan Museum of Art",
+      "source_url": "https://www.metmuseum.org/art/collection/search/59868",
+      "image_url": "https://images.metmuseum.org/CRDImages/as/web-large/DP-18770-001.jpg",
+      "rights": "Public domain (The Met, isPublicDomain=true)",
       "start_s": 0.433,
       "duration_s": 0.433
     },
@@ -60,34 +60,6 @@
       "duration_s": 0.433
     },
     {
-      "index": 14,
-      "id": "met:59868",
-      "source": "met",
-      "title": "Plate",
-      "creator": "Japan",
-      "date": "mid-19th century",
-      "institution": "The Metropolitan Museum of Art",
-      "source_url": "https://www.metmuseum.org/art/collection/search/59868",
-      "image_url": "https://images.metmuseum.org/CRDImages/as/web-large/DP-18770-001.jpg",
-      "rights": "Public domain (The Met, isPublicDomain=true)",
-      "start_s": 1.3,
-      "duration_s": 0.433
-    },
-    {
-      "index": 71,
-      "id": "archive:clevelandart-1969.163-noble-henry-iv-stand",
-      "source": "archive",
-      "title": "Noble: Henry IV Standing in Ship with Shield of Arms (obverse); Ornamental Cross with Lis Terminals (reverse)",
-      "creator": "",
-      "date": "1399–1412",
-      "institution": "Internet Archive",
-      "source_url": "https://archive.org/details/clevelandart-1969.163-noble-henry-iv-stand",
-      "image_url": "https://archive.org/download/clevelandart-1969.163-noble-henry-iv-stand/1969.163_full.jpg",
-      "rights": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)",
-      "start_s": 1.733,
-      "duration_s": 0.433
-    },
-    {
       "index": 52,
       "id": "commons:46320514",
       "source": "commons",
@@ -98,7 +70,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Argentina_1828_8_Escudos.jpg",
       "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Argentina_1828_8_Escudos.jpg/1920px-Argentina_1828_8_Escudos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "rights": "Public domain (Wikimedia Commons License=pd)",
-      "start_s": 2.167,
+      "start_s": 1.3,
       "duration_s": 0.433
     },
     {
@@ -112,22 +84,8 @@
       "source_url": "https://www.artic.edu/artworks/119650",
       "image_url": "https://www.artic.edu/iiif/2/cdc94818-2403-9a9d-5832-c5702a14b035/full/843,/0/default.jpg",
       "rights": "Public domain (Art Institute of Chicago, is_public_domain=true)",
-      "start_s": 2.6,
-      "duration_s": 0.4
-    },
-    {
-      "index": 40,
-      "id": "cma:103075",
-      "source": "cma",
-      "title": "American Red Cross War Council Medal (reverse)",
-      "creator": "Daniel Chester French (American, 1850–1931); Medallic Art Company (American)",
-      "date": "1920",
-      "institution": "Cleveland Museum of Art",
-      "source_url": "https://clevelandart.org/art/1921.1724.b",
-      "image_url": "https://openaccess-cdn.clevelandart.org/1921.1724.b/1921.1724.b_web.jpg",
-      "rights": "CC0 (Cleveland Museum of Art, share_license_status=CC0)",
-      "start_s": 3.0,
-      "duration_s": 0.4
+      "start_s": 1.733,
+      "duration_s": 0.433
     },
     {
       "index": 4,
@@ -140,21 +98,35 @@
       "source_url": "https://www.metmuseum.org/art/collection/search/453435",
       "image_url": "https://images.metmuseum.org/CRDImages/is/web-large/99.35.6553.JPG",
       "rights": "Public domain (The Met, isPublicDomain=true)",
-      "start_s": 3.4,
+      "start_s": 2.167,
+      "duration_s": 0.433
+    },
+    {
+      "index": 40,
+      "id": "cma:103075",
+      "source": "cma",
+      "title": "American Red Cross War Council Medal (reverse)",
+      "creator": "Daniel Chester French (American, 1850–1931); Medallic Art Company (American)",
+      "date": "1920",
+      "institution": "Cleveland Museum of Art",
+      "source_url": "https://clevelandart.org/art/1921.1724.b",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1921.1724.b/1921.1724.b_web.jpg",
+      "rights": "CC0 (Cleveland Museum of Art, share_license_status=CC0)",
+      "start_s": 2.6,
       "duration_s": 0.4
     },
     {
-      "index": 57,
-      "id": "commons:131608779",
+      "index": 56,
+      "id": "commons:42684884",
       "source": "commons",
-      "title": "2023 Medal pamięci Tadeusza Kutrzeby",
-      "creator": "Jacek Halicki (designed by Zbigniew Kotyłło)",
-      "date": "2023-05-06 18:04:45",
-      "institution": "Wikimedia Commons",
-      "source_url": "https://commons.wikimedia.org/wiki/File:2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg",
-      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg/1920px-2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Belgium 1835 40 Francs",
+      "creator": "Belgium (coin), National Numismatic Collection (image)",
+      "date": "1835",
+      "institution": "Wikimedia Commons (credit: National Museum of American History)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Belgium_1835_40_Francs.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Belgium_1835_40_Francs.jpg/1920px-Belgium_1835_40_Francs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "rights": "Public domain (Wikimedia Commons License=pd)",
-      "start_s": 3.8,
+      "start_s": 3.0,
       "duration_s": 0.4
     },
     {
@@ -168,7 +140,21 @@
       "source_url": "https://www.artic.edu/artworks/9790",
       "image_url": "https://www.artic.edu/iiif/2/15b5193c-5abb-a6ad-e861-9769b857c91e/full/843,/0/default.jpg",
       "rights": "Public domain (Art Institute of Chicago, is_public_domain=true)",
-      "start_s": 4.2,
+      "start_s": 3.4,
+      "duration_s": 0.4
+    },
+    {
+      "index": 2,
+      "id": "met:444866",
+      "source": "met",
+      "title": "Coin",
+      "creator": "",
+      "date": "dated 1028 AH/1619 CE",
+      "institution": "The Metropolitan Museum of Art",
+      "source_url": "https://www.metmuseum.org/art/collection/search/444866",
+      "image_url": "https://images.metmuseum.org/CRDImages/is/web-large/DP31.jpg",
+      "rights": "Public domain (The Met, isPublicDomain=true)",
+      "start_s": 3.8,
       "duration_s": 0.4
     },
     {
@@ -182,6 +168,20 @@
       "source_url": "https://clevelandart.org/art/1921.1724.a",
       "image_url": "https://openaccess-cdn.clevelandart.org/1921.1724.a/1921.1724.a_web.jpg",
       "rights": "CC0 (Cleveland Museum of Art, share_license_status=CC0)",
+      "start_s": 4.2,
+      "duration_s": 0.4
+    },
+    {
+      "index": 51,
+      "id": "commons:76021630",
+      "source": "commons",
+      "title": "Coin of Kushan empire, King Vasudeva II",
+      "creator": "anonymous",
+      "date": "between 275 and 300date QS:P,+0500-00-00T00:00:00Z/6,P1319,+0275-00-00T00:00:00Z/9,P1326,+0300-00-00T00:00:00Z/9",
+      "institution": "Wikimedia Commons (credit: https://clevelandart.org/art/2011.212 IA)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:India,_Kushan,_Vasudeva_II,_3rd_century_-_Coin_of_Kushan_King_Vasudeva_II_-_2011.212_-_Cleveland_Museum_of_Art.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/India%2C_Kushan%2C_Vasudeva_II%2C_3rd_century_-_Coin_of_Kushan_King_Vasudeva_II_-_2011.212_-_Cleveland_Museum_of_Art.jpg/1920px-India%2C_Kushan%2C_Vasudeva_II%2C_3rd_century_-_Coin_of_Kushan_King_Vasudeva_II_-_2011.212_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "rights": "CC0 (Wikimedia Commons License=cc0)",
       "start_s": 4.6,
       "duration_s": 0.4
     }

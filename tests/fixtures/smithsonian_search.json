@@ -1,77 +1,826 @@
 {
- "_note": "DOCS-DERIVED, not a recorded response: shaped from https://edan.si.edu/openaccess/apidocs/ and the EDAN edanmdm schema. Replace with a recorded response once a match-cut/data-gov key exists.",
  "status": 200,
  "responseCode": 1,
  "response": {
-  "rowCount": 2,
   "rows": [
    {
-    "id": "edanmdm-nnm_1985.0441.0001",
-    "title": "Coin, 1 Dollar, United States, 1799",
+    "id": "ld1-1643399055209-1643399095859-0",
+    "title": "Brasher Doubloon, United States, 1787",
     "unitCode": "NMAH",
+    "type": "edanmdm",
+    "url": "edanmdm:nmah_835233",
     "content": {
-     "descriptiveNonRepeating": {
-      "record_link": "https://collections.si.edu/search/detail/edanmdm:nmah_1",
-      "data_source": "National Museum of American History",
-      "metadata_usage": {
-       "access": "CC0"
-      },
-      "online_media": {
-       "mediaCount": 1,
-       "media": [
-        {
-         "type": "Images",
-         "content": "https://ids.si.edu/ids/deliveryService?id=NMAH-1",
-         "usage": {
-          "access": "CC0"
-         }
-        }
-       ]
-      }
-     },
      "freetext": {
-      "name": [
+      "date": [
        {
-        "label": "Maker",
-        "content": "U.S. Mint"
+        "label": "date made",
+        "content": "1787"
        }
       ],
+      "name": [
+       {
+        "label": "designer",
+        "content": "Brasher, Ephraim"
+       },
+       {
+        "label": "engraver",
+        "content": "Brasher, Ephraim"
+       },
+       {
+        "label": "maker",
+        "content": "Brasher, Ephraim"
+       }
+      ],
+      "notes": [
+       {
+        "label": "Description",
+        "content": "A goldsmith named Ephraim Brasher produced this coin, known as the “Brasher Doubloon,” in New York City in 1787. At the time the United States did not have a Mint and private citizens, like Brasher, produced their own coins by melting down coins and medals made in other countries, such as Spain, and reusing the metal. This coin was likely made from gold of Spanish doubloons. Although Brasher’s coins were not official legal tender, Brasher added his initials “EB” to the surface of the coin to verify that he had tested the metal and stood behind its quality to encourage their use. The design features a sun rising over the mountains – celebrating the rising of the new nation – on the obverse, and an eagle on the reverse."
+       },
+       {
+        "label": "Location",
+        "content": "Currently not on view"
+       }
+      ],
+      "place": [
+       {
+        "label": "place made",
+        "content": "United States: New York, New York City"
+       },
+       {
+        "label": "city",
+        "content": "United States: New York, New York City"
+       },
+       {
+        "label": "province",
+        "content": "United States: New York"
+       },
+       {
+        "label": "country",
+        "content": "United States"
+       },
+       {
+        "label": "political area",
+        "content": "United States"
+       }
+      ],
+      "setName": [
+       {
+        "label": "See more items in",
+        "content": "Work and Industry: National Numismatic Collection"
+       },
+       {
+        "label": "See more items in",
+        "content": "Coins"
+       },
+       {
+        "label": "See more items in",
+        "content": "Numismatics"
+       },
+       {
+        "label": "See more items in",
+        "content": "Coins, Currency and Medals"
+       },
+       {
+        "label": "See more items in",
+        "content": "Legendary Coins"
+       }
+      ],
+      "publisher": [
+       {
+        "label": "Related Publication",
+        "content": "Glossary of Coins and Currency Terms"
+       },
+       {
+        "label": "Related Web Publication",
+        "content": "http://americanhistory.si.edu/coins/glossary.cfm"
+       }
+      ],
+      "creditLine": [
+       {
+        "label": "Credit Line",
+        "content": "U.S. Department of the Treasury, United States Mint"
+       }
+      ],
+      "dataSource": [
+       {
+        "label": "Data Source",
+        "content": "National Museum of American History"
+       }
+      ],
+      "identifier": [
+       {
+        "label": "ID Number",
+        "content": "1988.0063.0070"
+       },
+       {
+        "label": "accession number",
+        "content": "1988.0063"
+       },
+       {
+        "label": "catalog number",
+        "content": "1988.0063.0070"
+       },
+       {
+        "label": "catalog number",
+        "content": "1988.0063.0070"
+       }
+      ],
+      "objectType": [
+       {
+        "label": "Object Name",
+        "content": "coin"
+       }
+      ],
+      "physicalDescription": [
+       {
+        "label": "Physical Description",
+        "content": "gold (overall material)"
+       },
+       {
+        "label": "Measurements",
+        "content": "overall: .2 cm x 3.1 cm; 3/32 in x 1 7/32 in"
+       }
+      ]
+     },
+     "indexedStructured": {
+      "name": [
+       "Brasher, Ephraim"
+      ],
+      "place": [
+       "New York City",
+       "New York",
+       "United States"
+      ],
+      "topic": [
+       "Money",
+       "Coins",
+       "Numismatics"
+      ],
+      "geoLocation": [
+       {
+        "Other": {
+         "type": "Place",
+         "content": "United States"
+        }
+       },
+       {
+        "Other": {
+         "type": "Place",
+         "content": "New York"
+        }
+       },
+       {
+        "Other": {
+         "type": "Place",
+         "content": "New York City"
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "40.7"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-74"
+          }
+         }
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "40.7"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-74"
+          }
+         }
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "43"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-75"
+          }
+         }
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "38"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-98"
+          }
+         }
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "38"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-98"
+          }
+         }
+        }
+       }
+      ],
+      "object_type": [
+       "Coins (money)"
+      ],
+      "online_media_type": [
+       "Images"
+      ]
+     },
+     "descriptiveNonRepeating": {
+      "guid": "https://n2t.net/ark:/65665/ng49ca746a6-6729-704b-e053-15f76fa0b4fa",
+      "title": {
+       "label": "Title",
+       "content": "Brasher Doubloon, United States, 1787"
+      },
+      "record_ID": "nmah_835233",
+      "unit_code": "NMAH",
+      "title_sort": "BRASHER DOUBLOON, UNITED STATES, 1787",
+      "data_source": "National Museum of American History",
+      "online_media": {
+       "media": [
+        {
+         "id": "media:NMAH-JN2026-00022-000001",
+         "guid": "https://n2t.net/ark:/65665/bq977ef515e-2b99-4a22-8ff8-3a5dc00f546b",
+         "type": "Images",
+         "idsId": "NMAH-JN2026-00022-000001",
+         "usage": {
+          "access": "CC0"
+         },
+         "width": 10240,
+         "height": 7678,
+         "caption": "Coins",
+         "content": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00022-000001",
+         "maxsize": 0,
+         "thumbnail": "https://ids.si.edu/ids/deliveryService?id=NMAH-JN2026-00022-000001&max=150",
+         "altTextAccessibility": "",
+         "extDescrAccessibility": "",
+         "resources": [
+          {
+           "label": "High-resolution JPEG",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-JN2026-00022-000001.jpg",
+           "width": 12005,
+           "height": 9001,
+           "dimensions": "12005x9001"
+          },
+          {
+           "label": "Screen Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-JN2026-00022-000001_screen"
+          },
+          {
+           "label": "Thumbnail Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-JN2026-00022-000001_thumb"
+          }
+         ]
+        }
+       ],
+       "mediaCount": 1
+      },
+      "metadata_usage": {
+       "access": "CC0"
+      }
+     }
+    },
+    "hash": "902e285cff57be0c3c058fea57fdc26fae7959e0",
+    "docSignature": "082039bc23a0ac5ca6ab557a3aebd218",
+    "timestamp": "1663782597",
+    "lastTimeUpdated": "1793265709",
+    "version": "1793264817"
+   },
+   {
+    "id": "ld1-1643399887910-1643399949645-2",
+    "title": "Coins on Simulated Alligator Skin",
+    "unitCode": "CHNDM",
+    "type": "edanmdm",
+    "url": "edanmdm:chndm_1980-14-274",
+    "content": {
+     "freetext": {
+      "date": [
+       {
+        "label": "Date",
+        "content": "1888"
+       }
+      ],
+      "name": [
+       {
+        "label": "Manufacturer",
+        "content": "Gorham Manufacturing Company, Providence, Rhode Island, USA, founded 1818"
+       }
+      ],
+      "notes": [
+       {
+        "label": "Catalogue Status",
+        "content": "Research in Progress"
+       },
+       {
+        "label": "Description",
+        "content": "Oblong, rounded corners and sides, featuring an overall ground of simulated alligator skin, on top of which are superimposed silver coins; front features quarter dollar coin on lower right, with American eagle, inscribed United States of America, smaller coin on lid at upper left with worn image of a seated Lady Liberty, dated 1853 below; reverse features larger coin on lower right with image of a seated Lady Liberty, dated 1877 below, small dime on lid at upper left. Lid hinged on side. Striker on bottom"
+       },
+       {
+        "label": "Markings",
+        "content": "Lion passant, anchor, upper case gothic \"G\" and STERLING all stamped on front bezel; small impressed date mark: star in a circle for 1888, and 450 both stamped on reverse bezel."
+       }
+      ],
+      "place": [
+       {
+        "label": "made in",
+        "content": "Providence, Rhode Island, USA"
+       }
+      ],
+      "setName": [
+       {
+        "label": "See more items in",
+        "content": "Cooper Hewitt, Smithsonian Design Museum Collection"
+       },
+       {
+        "label": "See more items in",
+        "content": "Product Design and Decorative Arts Department"
+       }
+      ],
+      "creditLine": [
+       {
+        "label": "Credit Line",
+        "content": "Gift of Stephen W. Brener and Carol B. Brener"
+       }
+      ],
+      "dataSource": [
+       {
+        "label": "Data Source",
+        "content": "Cooper Hewitt, Smithsonian Design Museum"
+       }
+      ],
+      "identifier": [
+       {
+        "label": "Accession Number",
+        "content": "1980-14-274"
+       }
+      ],
+      "objectType": [
+       {
+        "label": "Type",
+        "content": "containers"
+       },
+       {
+        "label": "Type",
+        "content": "Decorative Arts"
+       },
+       {
+        "label": "Object Name",
+        "content": "Matchsafe"
+       },
+       {
+        "label": "Type",
+        "content": "Matchsafe"
+       }
+      ],
+      "objectRights": [
+       {
+        "label": "Restrictions & Rights",
+        "content": "CC0"
+       }
+      ],
+      "physicalDescription": [
+       {
+        "label": "Medium",
+        "content": "Silver"
+       },
+       {
+        "label": "Dimensions",
+        "content": "6.6 x 3.7 x 1 cm (2 5/8 x 1 7/16 x 3/8 in. )"
+       }
+      ]
+     },
+     "indexedStructured": {
+      "date": [
+       "1880s"
+      ],
+      "name": [
+       "Gorham Manufacturing Company"
+      ],
+      "place": [
+       "Rhode Island",
+       "USA",
+       "Providence"
+      ],
+      "geoLocation": [
+       {
+        "L2": {
+         "type": "Country",
+         "content": "USA"
+        },
+        "L3": {
+         "type": "State",
+         "content": "Rhode Island"
+        },
+        "L5": {
+         "type": "City",
+         "content": "Providence"
+        }
+       }
+      ],
+      "object_type": [
+       "Match safes",
+       "Containers",
+       "Decorative arts"
+      ],
+      "online_media_type": [
+       "Images"
+      ]
+     },
+     "descriptiveNonRepeating": {
+      "guid": "http://n2t.net/ark:/65665/kq478c36911-b7df-40c2-844e-db9a95ad4748",
+      "title": {
+       "label": "Title",
+       "content": "Coins on Simulated Alligator Skin"
+      },
+      "record_ID": "chndm_1980-14-274",
+      "unit_code": "CHNDM",
+      "title_sort": "COINS ON SIMULATED ALLIGATOR SKIN",
+      "data_source": "Cooper Hewitt, Smithsonian Design Museum",
+      "record_link": "https://collection.cooperhewitt.org/view/objects/asitem/id/162384",
+      "online_media": {
+       "media": [
+        {
+         "id": "media:CHSDM-F8274C8E4F5A2-000001",
+         "guid": "http://n2t.net/ark:/65665/vc9eb1a0367-1e03-4758-b28a-48f2c3e3e043",
+         "type": "Images",
+         "idsId": "CHSDM-F8274C8E4F5A2-000001",
+         "usage": {
+          "access": "CC0"
+         },
+         "width": 5120,
+         "height": 4096,
+         "content": "https://ids.si.edu/ids/deliveryService?id=CHSDM-F8274C8E4F5A2-000001",
+         "maxsize": 0,
+         "thumbnail": "https://ids.si.edu/ids/deliveryService?id=CHSDM-F8274C8E4F5A2-000001",
+         "altTextAccessibility": "COINS ON SIMULATED ALLIGATOR SKIN",
+         "extDescrAccessibility": "Oblong, rounded corners and sides, featuring an overall ground of simulated alligator skin, on top of which are superimposed silver coins; front features quarter dollar coin on lower right, with American eagle, inscribed United States of America, smaller coin on lid at upper left with worn image of a seated Lady Liberty, dated 1853 below; reverse features larger coin on lower right with image of a seated Lady Liberty, dated 1877 below, small dime on lid at upper left. Lid hinged on side. Striker on bottom",
+         "resources": [
+          {
+           "label": "High-resolution JPEG",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-F8274C8E4F5A2-000001.jpg",
+           "width": 5325,
+           "height": 4260,
+           "dimensions": "5325x4260"
+          },
+          {
+           "label": "Screen Image",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-F8274C8E4F5A2-000001_screen"
+          },
+          {
+           "label": "Thumbnail Image",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-F8274C8E4F5A2-000001_thumb"
+          }
+         ]
+        },
+        {
+         "id": "media:CHSDM-CHA80",
+         "guid": "http://n2t.net/ark:/65665/vc9864584cb-96be-4781-b007-40d139c9b579",
+         "type": "Images",
+         "idsId": "CHSDM-CHA80",
+         "usage": {
+          "access": "CC0"
+         },
+         "width": 844,
+         "height": 1280,
+         "content": "https://ids.si.edu/ids/deliveryService?id=CHSDM-CHA80",
+         "maxsize": 3000,
+         "thumbnail": "https://ids.si.edu/ids/deliveryService?id=CHSDM-CHA80",
+         "altTextAccessibility": "COINS ON SIMULATED ALLIGATOR SKIN",
+         "extDescrAccessibility": "Oblong, rounded corners and sides, featuring an overall ground of simulated alligator skin, on top of which are superimposed silver coins; front features quarter dollar coin on lower right, with American eagle, inscribed United States of America, smaller coin on lid at upper left with worn image of a seated Lady Liberty, dated 1853 below; reverse features larger coin on lower right with image of a seated Lady Liberty, dated 1877 below, small dime on lid at upper left. Lid hinged on side. Striker on bottom",
+         "resources": [
+          {
+           "label": "High-resolution JPEG",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-CHA80.jpg",
+           "width": 989,
+           "height": 1500,
+           "dimensions": "989x1500"
+          },
+          {
+           "label": "Screen Image",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-CHA80_screen"
+          },
+          {
+           "label": "Thumbnail Image",
+           "url": "https://ids.si.edu/ids/download?id=CHSDM-CHA80_thumb"
+          }
+         ]
+        }
+       ],
+       "mediaCount": 2
+      },
+      "metadata_usage": {
+       "access": "CC0"
+      }
+     }
+    },
+    "hash": "9795237e63c5c9cd38fff1412c218a94501046c8",
+    "docSignature": "58a19b3843d3934b8556026e24663816",
+    "timestamp": "1663784559",
+    "lastTimeUpdated": "1794051351",
+    "version": "1794047524"
+   },
+   {
+    "id": "ld1-1643399055209-1643399073940-1",
+    "title": "5 Dollars, United States, 1815",
+    "unitCode": "NMAH",
+    "type": "edanmdm",
+    "url": "edanmdm:nmah_1076256",
+    "content": {
+     "freetext": {
       "date": [
        {
         "label": "Date made",
-        "content": "1799"
+        "content": "1815"
+       }
+      ],
+      "name": [
+       {
+        "label": "mint",
+        "content": "U.S. Mint, Philadelphia"
+       },
+       {
+        "label": "designer",
+        "content": "Reich, John"
+       }
+      ],
+      "notes": [
+       {
+        "label": "Description (Brief)",
+        "content": "One (1) 5 dollar coin"
+       },
+       {
+        "label": "Description (Brief)",
+        "content": "United States, 1815"
+       },
+       {
+        "label": "Description (Brief)",
+        "content": "Obverse Image: Left-facing Liberty head wearing a cap. 13 stars along coin edge."
+       },
+       {
+        "label": "Description (Brief)",
+        "content": "Obverse Text: LIBERTY / 1815"
+       },
+       {
+        "label": "Description (Brief)",
+        "content": "Reverse Image: Eagle with wings outstretched clutching arrows and branch in talons, shield over chest. Scroll above eagle."
+       },
+       {
+        "label": "Description (Brief)",
+        "content": "Reverse Text: UNITED STATES OF AMERICA / E PLURIBUS UNUM / 5 D."
+       },
+       {
+        "label": "Description",
+        "content": "John Reich seems to have been responsible for the first coins struck with the design seen here during the years from 1813 to 1815. Then Robert Scot made a trite design worse by coarsening Liberty's hair and retouching her cap. Thus amended, the Reich/Scot half eagles remained in production through 1829. Most were melted, as the gold the half eagles contained eventually became worth more than the coins' face value. The 1815 half eagle started out rare (only 635 minted) and became even rarer. This coin is one of a dozen survivors of the practice of melting the coins to recover the gold in addition to those simply lost over time."
+       },
+       {
+        "label": "Location",
+        "content": "Currently not on view"
+       }
+      ],
+      "place": [
+       {
+        "label": "place of issue",
+        "content": "United States"
+       }
+      ],
+      "setName": [
+       {
+        "label": "See more items in",
+        "content": "Work and Industry: National Numismatic Collection"
+       },
+       {
+        "label": "See more items in",
+        "content": "Coins, Currency and Medals"
+       }
+      ],
+      "publisher": [
+       {
+        "label": "Related Publication",
+        "content": "Glossary of Coins and Currency Terms"
+       },
+       {
+        "label": "Related Web Publication",
+        "content": "http://americanhistory.si.edu/coins/glossary.cfm"
+       }
+      ],
+      "creditLine": [
+       {
+        "label": "Credit Line",
+        "content": "U.S. Department of the Treasury, U.S. Mint"
+       }
+      ],
+      "dataSource": [
+       {
+        "label": "Data Source",
+        "content": "National Museum of American History"
+       }
+      ],
+      "identifier": [
+       {
+        "label": "ID Number",
+        "content": "1985.0441.0157"
+       },
+       {
+        "label": "catalog number",
+        "content": "1985.0441.0157"
+       },
+       {
+        "label": "accession number",
+        "content": "1985.0441"
+       }
+      ],
+      "objectType": [
+       {
+        "label": "Object Name",
+        "content": "coin"
+       }
+      ],
+      "physicalDescription": [
+       {
+        "label": "Physical Description",
+        "content": "gold (overall metal)"
+       },
+       {
+        "label": "Physical Description",
+        "content": "0 (overall die axis)"
+       },
+       {
+        "label": "Physical Description",
+        "content": "0 (overall die axis measurement)"
+       },
+       {
+        "label": "Physical Description",
+        "content": "struck (overall production method)"
+       },
+       {
+        "label": "Measurements",
+        "content": "overall: 25.1 mm; in"
        }
       ]
-     }
-    }
-   },
-   {
-    "id": "edanmdm-npg_x",
-    "title": "Portrait medal",
-    "unitCode": "NPG",
-    "content": {
-     "descriptiveNonRepeating": {
-      "record_link": "https://collections.si.edu/search/detail/edanmdm:npg_x",
-      "data_source": "National Portrait Gallery",
-      "metadata_usage": {
-       "access": "Usage conditions apply"
-      },
-      "online_media": {
-       "mediaCount": 1,
-       "media": [
-        {
-         "type": "Images",
-         "content": "https://ids.si.edu/ids/deliveryService?id=NPG-1",
-         "usage": {
-          "access": "Usage conditions apply"
+     },
+     "indexedStructured": {
+      "date": [
+       "1810s"
+      ],
+      "name": [
+       "U.S. Mint, Philadelphia",
+       "Reich, John"
+      ],
+      "place": [
+       "United States"
+      ],
+      "geoLocation": [
+       {
+        "Other": {
+         "type": "Place",
+         "content": "United States"
+        }
+       },
+       {
+        "points": {
+         "point": {
+          "latitude": {
+           "type": "decimal",
+           "content": "38"
+          },
+          "longitude": {
+           "type": "decimal",
+           "content": "-98"
+          }
          }
         }
-       ]
-      }
+       }
+      ],
+      "object_type": [
+       "Coins (money)"
+      ],
+      "online_media_type": [
+       "Images"
+      ]
      },
-     "freetext": {}
-    }
+     "descriptiveNonRepeating": {
+      "guid": "https://n2t.net/ark:/65665/ng49ca746ab-32ed-704b-e053-15f76fa0b4fa",
+      "title": {
+       "label": "Title",
+       "content": "5 Dollars, United States, 1815"
+      },
+      "record_ID": "nmah_1076256",
+      "unit_code": "NMAH",
+      "title_sort": "5 DOLLARS, UNITED STATES, 1815",
+      "data_source": "National Museum of American History",
+      "online_media": {
+       "media": [
+        {
+         "id": "media:NMAH-2005-33494",
+         "guid": "https://n2t.net/ark:/65665/bq99ca746b5-c2be-704b-e053-15f76fa0b4fa",
+         "type": "Images",
+         "idsId": "NMAH-2005-33494",
+         "usage": {
+          "access": "CC0"
+         },
+         "width": 2880,
+         "height": 1913,
+         "content": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-33494",
+         "maxsize": 0,
+         "thumbnail": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-33494&max=150",
+         "altTextAccessibility": "",
+         "extDescrAccessibility": "",
+         "resources": [
+          {
+           "label": "High-resolution JPEG",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33494.jpg",
+           "width": 3000,
+           "height": 1993,
+           "dimensions": "3000x1993"
+          },
+          {
+           "label": "Screen Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33494_screen"
+          },
+          {
+           "label": "Thumbnail Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33494_thumb"
+          }
+         ]
+        },
+        {
+         "id": "media:NMAH-2005-33495",
+         "guid": "https://n2t.net/ark:/65665/bq99ca746b7-3fc8-704b-e053-15f76fa0b4fa",
+         "type": "Images",
+         "idsId": "NMAH-2005-33495",
+         "usage": {
+          "access": "CC0"
+         },
+         "width": 2880,
+         "height": 1913,
+         "content": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-33495",
+         "maxsize": 0,
+         "thumbnail": "https://ids.si.edu/ids/deliveryService?id=NMAH-2005-33495&max=150",
+         "altTextAccessibility": "",
+         "extDescrAccessibility": "",
+         "resources": [
+          {
+           "label": "High-resolution JPEG",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33495.jpg",
+           "width": 3000,
+           "height": 1993,
+           "dimensions": "3000x1993"
+          },
+          {
+           "label": "Screen Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33495_screen"
+          },
+          {
+           "label": "Thumbnail Image",
+           "url": "https://ids.si.edu/ids/download?id=NMAH-2005-33495_thumb"
+          }
+         ]
+        }
+       ],
+       "mediaCount": 2
+      },
+      "metadata_usage": {
+       "access": "CC0"
+      }
+     }
+    },
+    "hash": "b7cf1ba4adffefc415029a0f6de01e13f086cf4e",
+    "docSignature": "a0db870a4ebd70e63849b8a7c7377cf7",
+    "timestamp": "1663781938",
+    "lastTimeUpdated": "1793265709",
+    "version": "1793264817"
    }
-  ]
- }
+  ],
+  "facets": {},
+  "rowCount": 493,
+  "message": "content found"
+ },
+ "_note": "RECORDED 2026-12-02 from api.si.edu with the public api.data.gov DEMO_KEY (sent as X-Api-Key header)."
 }

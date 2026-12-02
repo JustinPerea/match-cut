@@ -51,11 +51,26 @@ def cma(rec: dict) -> tuple[bool, str]:
 COMMONS_ALLOWED = {"pd", "cc0"}
 
 
-def commons(extmeta: dict) -> tuple[bool, str]:
+# A Commons page can carry several licence templates, and extmetadata reports
+# only one. A photo tagged {{self|cc-by-sa-4.0}} plus {{polishsymbol}} reports
+# License=pd. Hidden licence categories list every template, so any of these
+# vetoes the file.
+COMMONS_VETO = re.compile(r"^Category:(CC[- ]BY|CC[- ]SA|GFDL|FAL\b|Free Art|GPL|LGPL|OGL|Copyrighted|Attribution)", re.I)
+
+
+def commons(extmeta: dict, categories: list[str] | None = None) -> tuple[bool, str]:
     lic = norm((extmeta.get("License") or {}).get("value"))
     short = (extmeta.get("LicenseShortName") or {}).get("value") or lic
-    ok = lic in COMMONS_ALLOWED
-    return ok, f"{short} (Wikimedia Commons License={lic})" if ok else f"License={lic!r}"
+    if lic not in COMMONS_ALLOWED:
+        return False, f"License={lic!r}"
+    if norm((extmeta.get("AttributionRequired") or {}).get("value")) == "true":
+        return False, "AttributionRequired=true"
+    if categories is None:
+        return False, "licence categories not fetched"
+    veto = [c for c in categories if COMMONS_VETO.match(c)]
+    if veto:
+        return False, f"License={lic} but also {', '.join(veto)}"
+    return True, f"{short} (Wikimedia Commons License={lic})"
 
 
 def archive(doc: dict) -> tuple[bool, str]:

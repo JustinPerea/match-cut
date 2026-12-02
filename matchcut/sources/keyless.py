@@ -22,7 +22,8 @@ def met_parse_object(obj: dict, query: str = "") -> Candidate | None:
         creator=obj.get("artistDisplayName") or obj.get("culture") or "",
         date=obj.get("objectDate") or "", institution="The Metropolitan Museum of Art",
         source_url=obj.get("objectURL") or f"https://www.metmuseum.org/art/collection/search/{obj['objectID']}",
-        image_url=img, rights=rights, query=query)
+        image_url=img, rights=rights, query=query,
+        extra={"image_url_large": obj.get("primaryImage")} if obj.get("primaryImage") not in (None, "", img) else {})
 
 
 def met_search(client: Client, query: str, limit: int) -> list[Candidate]:
@@ -61,7 +62,10 @@ def aic_parse_search(data: dict, query: str = "") -> list[Candidate]:
             creator=strip_html(r.get("artist_display")), date=r.get("date_display") or "",
             institution="Art Institute of Chicago",
             source_url=f"https://www.artic.edu/artworks/{r['id']}",
-            image_url=f"{iiif}/{r['image_id']}/full/843,/0/default.jpg", rights=rights, query=query))
+            image_url=f"{iiif}/{r['image_id']}/full/843,/0/default.jpg", rights=rights, query=query,
+            # AIC asks for 843 px on bulk downloads; the larger size is fetched
+            # only for a picked image that would otherwise need upscaling.
+            extra={"image_url_large": f"{iiif}/{r['image_id']}/full/1686,/0/default.jpg"}))
     return out
 
 
@@ -83,6 +87,7 @@ def cma_parse_search(data: dict, query: str = "") -> list[Candidate]:
     for r in data.get("data") or []:
         ok, rights = licence.cma(r)
         web = ((r.get("images") or {}).get("web") or {}).get("url")
+        large = ((r.get("images") or {}).get("print") or {}).get("url")
         if not ok or not web:
             continue
         creators = "; ".join(c.get("description") or "" for c in (r.get("creators") or []) if c.get("description"))
@@ -90,7 +95,8 @@ def cma_parse_search(data: dict, query: str = "") -> list[Candidate]:
             source="cma", source_id=str(r["id"]), title=r.get("title") or "",
             creator=creators or strip_html(first(r.get("culture"))),
             date=r.get("creation_date") or "", institution="Cleveland Museum of Art",
-            source_url=r.get("url") or "", image_url=web, rights=rights, query=query))
+            source_url=r.get("url") or "", image_url=web, rights=rights, query=query,
+            extra={"image_url_large": large} if large else {}))
     return out
 
 
@@ -110,7 +116,8 @@ def commons_parse_search(data: dict, query: str = "") -> list[Candidate]:
     for p in pages:
         ii = first(p.get("imageinfo"), {}) or {}
         em = ii.get("extmetadata") or {}
-        ok, rights = licence.commons(em)
+        cats = [c["title"] for c in p["categories"]] if "categories" in p else None
+        ok, rights = licence.commons(em, cats)
         img = ii.get("thumburl") or ii.get("url")
         if not ok or not img:
             continue
@@ -128,12 +135,25 @@ def commons_parse_search(data: dict, query: str = "") -> list[Candidate]:
 
 
 def commons_search(client: Client, query: str, limit: int) -> list[Candidate]:
-    data = client.get_json(COMMONS, params={
+    params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": min(50, limit * 2),
-        "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
-        "iiextmetadatafilter": "LicenseShortName|License|UsageTerms|Artist|DateTimeOriginal|ObjectName|Credit"})
-    return commons_parse_search(data, query)[:limit]
+        "prop": "imageinfo|categories", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
+        "iiextmetadatafilter": "LicenseShortName|License|UsageTerms|AttributionRequired|Artist|DateTimeOriginal|ObjectName|Credit",
+        "clshow": "hidden", "cllimit": "max"}
+    data = client.get_json(COMMONS, params=params)
+    pages = data["query"]["pages"]
+    # Categories can run past one response; follow `continue` (same search, so
+    # the generator is pinned) until every page's categories are in.
+    for _ in range(10):
+        cont = data.get("continue")
+        if not cont or "clcontinue" not in cont:
+            break
+        data = client.get_json(COMMONS, params={**params, **cont})
+        for pid, pg in (data.get("query") or {}).get("pages", {}).items():
+            if "categories" in pg and pid in pages:
+                pages[pid].setdefault("categories", []).extend(pg["categories"])
+    return commons_parse_search({"query": {"pages": pages}}, query)[:limit]
 
 
 # --- Internet Archive -----------------------------------------------------
@@ -225,7 +245,10 @@ def loc_search(client: Client, query: str, limit: int) -> list[Candidate]:
     for url in loc_parse_search(data)[:LOC_MAX_ITEMS]:
         if len(out) >= limit:
             break
-        item = client.get_json(url if url.startswith("http") else f"https:{url}", params={"fo": "json", "at": "item"})
+        # Search ids are http://; asking for https saves a redirect, and each
+        # request counts against LoC's 20 a minute.
+        url = "https://" + url.split("://", 1)[-1].lstrip("/")
+        item = client.get_json(url, params={"fo": "json", "at": "item"})
         c = loc_parse_item(item, query)
         if c:
             out.append(c)

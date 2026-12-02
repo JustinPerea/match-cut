@@ -31,8 +31,16 @@ PRESETS = {
 }
 
 
+SECRET_PARAMS = re.compile(r"((?:api_key|wskey|key|token)=)[^&\s]+", re.I)
+
+
+def redact(s: str) -> str:
+    """Errors are logged and stored in candidates.json; strip any key from them."""
+    return SECRET_PARAMS.sub(r"\1REDACTED", s)
+
+
 def log(msg: str) -> None:
-    print(msg, file=sys.stderr, flush=True)
+    print(redact(msg), file=sys.stderr, flush=True)
 
 
 # --- state ------------------------------------------------------------------
@@ -107,10 +115,10 @@ def search(run: Path, shape: str, queries: list[str] | None, sources: list[str],
             report[src] = got
             log(f"{src}: {got} public-domain/CC0 items")
         except RateLimited as e:
-            report[src] = f"rate limited after {got}: {e}"
+            report[src] = redact(f"rate limited after {got}: {e}")
             log(f"{src}: stopped, {e}")
         except Exception as e:  # one broken source must not end the run
-            report[src] = f"error after {got}: {type(e).__name__}: {e}"
+            report[src] = redact(f"error after {got}: {type(e).__name__}: {e}")
             log(f"{src}: error {type(e).__name__}: {e}")
 
     cands, hashes = [], {}
@@ -216,9 +224,38 @@ def roundtrip_error(frame: np.ndarray, shape: str, frame_w: int, frame_h: int, s
     return max(abs(d.cx - frame_w / 2), abs(d.cy - frame_h / 2), abs(d.size - ts))
 
 
+_client: Client | None = None
+
+
+def fetch_large(run: Path, d: dict) -> bool:
+    """Swap a candidate's web-size image for the source's larger one, scaling its
+    detection to match. Done only for picks that would otherwise need upscaling,
+    so each source is asked for a few large images, not one per candidate."""
+    global _client
+    _client = _client or Client()
+    small = run / d["file"]
+    dest = small.with_name(small.stem + ".large.img")
+    try:
+        _client.download(d["extra"]["image_url_large"], str(dest))
+        img = load_image(dest)
+    except Exception as e:
+        log(f"#{d['index']}: large image unavailable ({type(e).__name__}: {e})")
+        dest.unlink(missing_ok=True)
+        return False
+    k = img.shape[1] / d["width"]
+    det = d["detection"]
+    det["cx"], det["cy"], det["size"] = det["cx"] * k, det["cy"] * k, det["size"] * k
+    d["file"] = str(dest.relative_to(run))  # the web-size file stays until `clean`
+    d["width"], d["height"] = img.shape[1], img.shape[0]
+    d["large"] = True
+    log(f"#{d['index']}: fetched the larger image ({img.shape[1]}x{img.shape[0]})")
+    return True
+
+
 def select(run: Path, st: dict, cuts: int, frame_w: int, frame_h: int, size: float, drop: set[int],
            only: list[int] | None, min_coverage: float, max_upscale: float, fill: str = "smear",
-           roundtrip_tol: float | None = 4.0) -> list[dict]:
+           roundtrip_tol: float | None = 0.016) -> list[dict]:
+    """roundtrip_tol is a fraction of the target radius (or half-side)."""
     """Candidates that pass detection, coverage and upscale checks, interleaved
     across sources (best score first within each)."""
     pool = []
@@ -231,6 +268,11 @@ def select(run: Path, st: dict, cuts: int, frame_w: int, frame_h: int, size: flo
             continue
         det = det_mod.Detection.from_dict(d["detection"])
         m = align.matrix(det, frame_w, frame_h, size)
+        if align.scale_of(m) > max_upscale and (d.get("extra") or {}).get("image_url_large") and not d.get("large"):
+            if fetch_large(run, d):
+                save_state(run, st)
+                det = det_mod.Detection.from_dict(d["detection"])
+                m = align.matrix(det, frame_w, frame_h, size)
         d["_scale"] = align.scale_of(m)
         d["_coverage"] = align.coverage(m, d["width"], d["height"], frame_w, frame_h)
         if d["_scale"] > max_upscale:
@@ -240,11 +282,12 @@ def select(run: Path, st: dict, cuts: int, frame_w: int, frame_h: int, size: flo
             log(f"skip #{d['index']}: covers {d['_coverage']:.0%} of the frame (min {min_coverage:.0%})")
             continue
         if roundtrip_tol is not None:
+            tol_px = roundtrip_tol * size * min(frame_w, frame_h) / 2
             frame = align.render(load_image(run / d["file"]), det, frame_w, frame_h, size, fill)
             err = roundtrip_error(frame, det.shape, frame_w, frame_h, size)
             d["_roundtrip_px"] = err
-            if err is None or err > roundtrip_tol:
-                log(f"skip #{d['index']}: aligned frame re-detects {'nothing' if err is None else f'{err:.1f} px off'} (max {roundtrip_tol})")
+            if err is None or err > tol_px:
+                log(f"skip #{d['index']}: aligned frame re-detects {'nothing' if err is None else f'{err:.1f} px off'} (max {tol_px:.1f})")
                 continue
         pool.append(d)
     if only is not None:
@@ -288,7 +331,7 @@ def credit_line(d: dict) -> str:
 
 def render(run: Path, aspect: str, cuts: int, duration: float | None, per_cut: float | None, fps: int, size: float,
            fill: str, drop: str | None, only: str | None, min_coverage: float, max_upscale: float, crf: int,
-           max_mb: float, out: Path | None, roundtrip_tol: float | None = 4.0) -> dict:
+           max_mb: float, out: Path | None, roundtrip_tol: float | None = 0.016) -> dict:
     st = load_state(run)
     if aspect not in align.ASPECTS:
         raise SystemExit(f"aspect must be one of {', '.join(align.ASPECTS)}")
@@ -343,13 +386,16 @@ def render(run: Path, aspect: str, cuts: int, duration: float | None, per_cut: f
 
 # --- verify -----------------------------------------------------------------
 
-def verify(run: Path, tolerance_px: float = 6.0) -> dict:
+def verify(run: Path, tolerance: float = 0.025) -> dict:
+    """Pass when every cut's measured centre and size are within `tolerance` x
+    the target radius (6.3 px at 720 high, 9.5 px at 1080)."""
     meta = json.loads((run / "credits.json").read_text())
     video = run / meta["video"]
     cap = cv2.VideoCapture(str(video))
     nframes = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     W, H = meta["width"], meta["height"]
     tx, ty, ts = meta["target"]["cx"], meta["target"]["cy"], meta["target"]["size_px"]
+    tolerance_px = round(tolerance * ts, 1)
     rows, thumbs = [], []
     fps = meta["fps"]
     for it in meta["items"]:

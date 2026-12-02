@@ -30,7 +30,7 @@ session.
 | `render` | Aligns the chosen images and encodes the MP4. Run it again with `--drop` as often as needed | `match-cut.mp4`, `credits.json`, `credits.txt` |
 | `verify` | Re-detects the shape in the middle frame of each cut of the encoded MP4 and measures its offset from the target | `frame-strip.jpg`, `verify.json` |
 | `clean` | Deletes the candidate downloads the last render did not use, keeping the video's own images for a re-render | |
-| `make` | search, detect, render, verify and clean in a row, with no review stop | all of the above |
+| `make` | search, detect, render, verify and clean in a row, with no review stop. It skips `clean` when verify fails | all of the above |
 
 The usual flow for work someone will see:
 
@@ -41,10 +41,16 @@ The usual flow for work someone will see:
 3. `match-cut render runs/coins --drop 12,31`
 4. `match-cut verify runs/coins`, then look at `frame-strip.jpg`. The red ring is the
    target; each object should fill it exactly. The command exits 1 if a cut is
-   more than `--tolerance` px off.
+   further off than `--tolerance`.
 5. `match-cut clean runs/coins` once the picks are final.
 
-Use `make` when nobody needs to review the picks.
+Use `make` when nobody needs to review the picks, and look at its frame strip
+anyway. Verify measures the shape that the detector finds, so a pick aligned to the
+wrong circle (a plate's inner well rather than its rim) still passes when the
+detector finds that same circle again. In the 2026-12-02 example, verify passed
+such a plate and only the contact sheet showed it, so check the sheet before
+using a `make` render.
+
 
 ## Options
 
@@ -80,15 +86,21 @@ Use `make` when nobody needs to review the picks.
   uses the backdrop's median colour; `blur` uses a blurred copy of the whole image.
 - `--min-coverage F` (default 0.55) and `--max-upscale F` (default 2.0) reject
   images that would leave most of the frame empty or need enlarging too far.
-- `--roundtrip PX` (default 4): renders each aligned frame, detects the shape
-  again, and skips the image if it is more than PX off. This catches a detector
-  that locked onto the wrong circle (a plate's inner well, one coin of a pair, a
-  coin shot at an angle). `--roundtrip 0` turns it off.
+  Before rejecting for upscale, render fetches the source's larger image where one
+  exists (the Met original, Cleveland's print size, AIC's IIIF at 1686 px), so
+  search stays at the web sizes the museums ask bulk users to fetch. Without this,
+  9:16 got 5 of 12 cuts; with it, 12.
+- `--roundtrip F` (default 0.016, about 4 px at 720 high): renders each aligned
+  frame, detects the shape again, and skips the image if centre or size is off by
+  more than F x the target radius. It catches unstable detections, such as an
+  oblique coin or a coin pair, but not a stable wrong one (see above).
+  `--roundtrip 0` turns it off.
 - `--crf N` (default 22) and `--max-mb F` (default 4): if the MP4 is over the size
   limit, it is re-encoded at crf+3 until it fits.
 
 `verify`
-- `--tolerance PX` (default 6)
+- `--tolerance F` (default 0.025): the allowed offset of centre and size, as a
+  fraction of the target radius (6.3 px at 720 high, 9.5 px at 1080)
 
 The video has no text, captions or panels. Credits are only in the files.
 
@@ -102,11 +114,16 @@ CC0, matched against an exact allowlist per source in `matchcut/licence.py`:
 | The Met | `isPublicDomain` | `true` |
 | Art Institute of Chicago | `is_public_domain` | `true` |
 | Cleveland Museum of Art | `share_license_status` | `CC0` |
-| Wikimedia Commons | `extmetadata.License` | `pd`, `cc0` |
+| Wikimedia Commons | `extmetadata.License`, plus hidden licence categories | `pd` or `cc0`, and no CC BY, CC BY-SA, GFDL, FAL, GPL or OGL category |
 | Internet Archive | `licenseurl` | CC0 1.0 or Public Domain Mark 1.0 URLs |
 | Library of Congress | `rights_advisory` | an explicit "Public domain" only |
 | Smithsonian | `metadata_usage.access` | `CC0` |
 | Europeana | `rights` | CC0 1.0 or Public Domain Mark 1.0 URLs |
+
+Commons needs both checks because a page can carry several licence templates and
+`extmetadata` reports one. A 2023 photo of a Polish medal, released by the
+photographer under CC BY-SA 4.0 and also tagged as a public-domain state symbol,
+reports `License=pd`. Its `Category:CC-BY-SA-4.0` vetoes it.
 
 The Library of Congress marks most photos "No known restrictions on publication".
 That is not a public-domain statement, so those items are dropped and LoC yields
@@ -120,11 +137,14 @@ source page URL, image URL, rights statement, and the cut's start time and lengt
 
 Smithsonian Open Access and Europeana need a free key. The code never reads key
 files; it reads the key from an environment variable, which
-`~/.claude/scripts/with-key` sets:
+`~/.claude/scripts/with-key` sets, and sends it as an `X-Api-Key` header so it
+never appears in a URL or a log. The key names and variables below are proposals:
+no such keys exist yet.
+
 
 | Source | Key name in `keys list` | Variable | Sign-up |
 | --- | --- | --- | --- |
-| Smithsonian | `match-cut/data-gov` | `DATA_GOV_API_KEY` | https://api.data.gov/signup/ |
+| Smithsonian | `match-cut/data-gov` | `DATA_GOV_API_KEY` | https://api.data.gov/signup/ (the Smithsonian docs also link https://edan.si.edu/openaccess/signup/form) |
 | Europeana | `match-cut/europeana` | `EUROPEANA_API_KEY` | https://pro.europeana.eu/pages/get-api |
 
 Check which keys exist with `~/.claude/scripts/keys list`, then wrap the command
@@ -151,6 +171,10 @@ mailbox to add one. Requests are spaced per host from each API's published limit
 that is exceeded, so it is spaced at 3.5 s, and a 429 or CAPTCHA page from any
 source stops that source for the run.
 
+Image URLs come from third-party metadata, so every request, including each
+redirect hop, must be https to a host that resolves to a public address
+(`check_url` in `matchcut/http.py`). Errors name the host and status, never the URL.
+
 ## Cost
 
 Local OpenCV only; no paid API or vision model. A vision-model check could rescue
@@ -160,4 +184,4 @@ images the detector scores low, but it is not built.
 
 - `ARCHITECTURE.md`: how the parts connect and the traps
 - `implementation-notes.md`: API docs read, decisions and measured results
-- `examples/circles-16x9/`: a verified example run
+- `examples/circles-16x9/`: a verified example run (its `downloads/` is gitignored)

@@ -8,9 +8,11 @@ shared mailbox if you want to add one.
 
 from __future__ import annotations
 
+import ipaddress
 import os
+import socket
 import time
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -24,6 +26,31 @@ def user_agent() -> str:
     # No library token: the Art Institute of Chicago's image server returns 403
     # to User-Agents containing "python-requests".
     return base
+
+
+class HttpError(Exception):
+    """A failed request, described by host and status only."""
+
+
+class UnsafeUrl(ValueError):
+    """A URL from third-party metadata that points somewhere we will not fetch."""
+
+
+def check_url(url: str) -> None:
+    """Fetch only https URLs whose host resolves to public addresses. Image URLs
+    come from third-party metadata (Europeana's edmIsShownBy can be any host), so
+    this keeps a hostile record from aiming us at localhost or the LAN."""
+    u = urlparse(url)
+    if u.scheme != "https" or not u.hostname:
+        raise UnsafeUrl(f"refusing non-https URL on {u.hostname or '?'}")
+    try:
+        infos = socket.getaddrinfo(u.hostname, u.port or 443, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as e:
+        raise HttpError(f"{u.hostname}: DNS lookup failed") from e
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        if not ip.is_global:
+            raise UnsafeUrl(f"refusing {u.hostname}: resolves to non-public address {ip}")
 
 
 class RateLimited(Exception):
@@ -68,22 +95,42 @@ class Client:
                 time.sleep(sleep)
         self._last[host] = time.monotonic()
 
+    def _get(self, url: str, **kw) -> requests.Response:
+        """GET with redirects followed by hand, so every hop passes check_url.
+        Errors name the host and status only: never the URL, which can carry a key."""
+        for _ in range(6):
+            check_url(url)
+            self._wait(url)
+            r = self.s.get(url, allow_redirects=False, timeout=self.timeout, **kw)
+            if r.is_redirect or r.status_code in (301, 302, 303, 307, 308):
+                loc = r.headers.get("location")
+                r.close()
+                if not loc:
+                    raise HttpError(f"{urlparse(url).hostname}: redirect without a location")
+                url = urljoin(url, loc)
+                kw.pop("params", None)  # the redirect target carries its own query
+                continue
+            return r
+        raise HttpError(f"{urlparse(url).hostname}: too many redirects")
+
     def get_json(self, url: str, params=None, headers=None):
-        self._wait(url)
-        r = self.s.get(url, params=params, headers=headers, timeout=self.timeout)
+        r = self._get(url, params=params, headers=headers)
+        host = urlparse(r.url).hostname
         ctype = r.headers.get("content-type", "")
         if r.status_code == 429 or (r.status_code in (200, 403, 503) and "html" in ctype and "json" not in ctype):
-            raise RateLimited(f"{urlparse(url).hostname}: HTTP {r.status_code} ({ctype or 'no content-type'})")
-        r.raise_for_status()
+            raise RateLimited(f"{host}: HTTP {r.status_code} ({ctype or 'no content-type'})")
+        if r.status_code >= 400:
+            raise HttpError(f"{host}: HTTP {r.status_code}")
         return r.json()
 
     def download(self, url: str, dest: str, max_bytes: int = 30_000_000) -> int:
         """Stream an image to dest. Refuses non-image responses and oversized files."""
-        self._wait(url)
-        with self.s.get(url, stream=True, timeout=self.timeout) as r:
+        with self._get(url, stream=True) as r:
+            host = urlparse(r.url).hostname
             if r.status_code == 429:
-                raise RateLimited(f"{urlparse(url).hostname}: HTTP 429")
-            r.raise_for_status()
+                raise RateLimited(f"{host}: HTTP 429")
+            if r.status_code >= 400:
+                raise HttpError(f"{host}: HTTP {r.status_code}")
             ctype = r.headers.get("content-type", "")
             if not ctype.startswith("image/"):
                 raise ValueError(f"not an image: {ctype}")

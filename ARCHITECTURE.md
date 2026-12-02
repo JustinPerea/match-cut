@@ -34,9 +34,14 @@ each aligned to the same centre and size. The skill entry point is
 - LoC blocks for an hour above 20 requests a minute. Never loop on it.
 - AIC's image server returns 403 to a UA containing `python-requests`.
 - IA's search breaks on wildcards containing `/`; quote exact licence URLs.
-- Hough likes inner circles (plate wells). The round-trip gate is what keeps
-  them out; don't remove it to get more cuts.
+- Hough likes inner circles (plate wells). The round-trip gate catches unstable
+  detections but not a stable wrong circle, because it and `verify` share one
+  detector. The contact sheet is the real guard.
+- Commons `extmetadata.License` reports one template; the hidden licence
+  categories are what catch a CC BY-SA photo that also carries a PD tag.
+- All fetching goes through `Client._get`, which re-checks every redirect hop.
+  Keyed sources send the key as a header; never put one in `params`.
 - `verify` must detect on frames decoded from the MP4, not on the frames that
   were encoded, or it proves nothing.
-- Render deletes unused downloads and sets their `file` to null; later stages skip
+- `clean` deletes unused downloads and sets their `file` to null; later stages skip
   those entries.

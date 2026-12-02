@@ -21,10 +21,17 @@ def test_cma():
 
 def test_commons():
     em = lambda v: {"License": {"value": v}, "LicenseShortName": {"value": v}}
-    assert licence.commons(em("pd"))[0]
-    assert licence.commons(em("cc0"))[0]
-    for v in ("cc-by-sa-4.0", "cc-by-4.0", "pd-textlogo-but-trademarked", "", "fal"):
-        assert not licence.commons(em(v))[0]
+    assert licence.commons(em("pd"), ["Category:PD-anon-expired"])[0]
+    assert licence.commons(em("cc0"), ["Category:CC-Zero"])[0]
+    for v in ("cc-by-sa-4.0", "cc-by-4.0", "", "fal"):
+        assert not licence.commons(em(v), [])[0]
+    # pd from one template, CC BY-SA from another: rejected
+    assert not licence.commons(em("pd"), ["Category:CC-BY-SA-4.0", "Category:PD Polish Symbol"])[0]
+    assert not licence.commons(em("pd"), ["Category:GFDL"])[0]
+    # categories not fetched: rejected, never assumed clean
+    assert not licence.commons(em("pd"), None)[0]
+    e = em("pd") | {"AttributionRequired": {"value": "true"}}
+    assert not licence.commons(e, [])[0]
 
 
 def test_archive_urls():

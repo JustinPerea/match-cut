@@ -54,14 +54,19 @@ def test_cma_drops_copyrighted():
     assert all(c.image_url.startswith("https://openaccess-cdn.clevelandart.org/") for c in out)
 
 
-def test_commons_drops_cc_by_sa():
+def test_commons_drops_cc_by_sa_even_when_license_says_pd():
+    # Recorded 2026-12-02. Three files report License=pd from {{polishsymbol}} but
+    # are photos released under {{self|cc-by-sa-4.0}}; only the hidden category shows it.
     d = load("commons_search.json")
-    lic = [p["imageinfo"][0]["extmetadata"]["License"]["value"] for p in d["query"]["pages"].values()]
-    assert any(x not in ("pd", "cc0") for x in lic)
+    pages = list(d["query"]["pages"].values())
+    dual = [p for p in pages if p["imageinfo"][0]["extmetadata"]["License"]["value"] == "pd"
+            and any(c["title"] == "Category:CC-BY-SA-4.0" for c in p.get("categories", []))]
+    assert dual, "fixture should hold a pd + CC-BY-SA file"
     out = keyless.commons_parse_search(d)
-    assert len(out) == sum(x in ("pd", "cc0") for x in lic)
+    titles = {c.title for c in out}
+    assert all(p["title"].removeprefix("File:") not in titles for p in dual)
+    assert [c.source_id for c in out] == ["83809259"]  # Portrait of Paul Trappen, PD-anon-expired
     assert all("<" not in c.creator for c in out)  # HTML stripped
-    assert all(c.image_url.startswith("https://") for c in out)
     assert all(c.institution.startswith("Wikimedia Commons") and "Own work" not in c.institution for c in out)
 
 
@@ -93,15 +98,25 @@ def test_loc_search_keeps_images_only():
     assert keyless.loc_parse_search(d) == ["https://www.loc.gov/item/1/"]
 
 
-@pytest.mark.parametrize("name", ["smithsonian_search.json", "europeana_search.json"])
-def test_keyed_fixtures_are_labelled(name):
-    assert load(name)["_note"].startswith("DOCS-DERIVED")
+def test_europeana_fixture_is_labelled():
+    assert load("europeana_search.json")["_note"].startswith("DOCS-DERIVED")
 
 
-def test_smithsonian_parse():
-    out = keyed.smithsonian_parse_search(load("smithsonian_search.json"))
-    assert [c.source_id for c in out] == ["edanmdm-nnm_1985.0441.0001"]
-    assert out[0].institution.startswith("Smithsonian")
+def test_smithsonian_parse_recorded():
+    d = load("smithsonian_search.json")
+    assert d["_note"].startswith("RECORDED")
+    out = keyed.smithsonian_parse_search(d)
+    assert len(out) == len(d["response"]["rows"])
+    assert all(c.institution.startswith("Smithsonian Institution (") for c in out)
+    assert all(c.source_url.startswith("http") for c in out)  # record_link, or the ark guid when missing
+    assert all(c.image_url.startswith("https://ids.si.edu/") for c in out)
+
+
+def test_smithsonian_drops_non_cc0():
+    d = load("smithsonian_search.json")
+    d["response"]["rows"][0]["content"]["descriptiveNonRepeating"]["metadata_usage"]["access"] = "Usage conditions apply"
+    out = keyed.smithsonian_parse_search(d)
+    assert len(out) == len(d["response"]["rows"]) - 1
 
 
 def test_europeana_parse():

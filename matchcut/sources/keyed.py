@@ -2,9 +2,8 @@
 variable is set, which happens when the command is wrapped in
 `~/.claude/scripts/with-key <name> -- ...`. The code never reads key files.
 
-Parsers here were written from each API's documentation; no live response has
-been recorded yet (no key exists on this Mac), so their fixtures are labelled
-docs-derived."""
+The Smithsonian fixture is a recorded response (public api.data.gov DEMO_KEY);
+the Europeana one is docs-derived and labelled so."""
 
 from __future__ import annotations
 
@@ -36,14 +35,15 @@ def smithsonian_parse_search(data: dict, query: str = "") -> list[Candidate]:
             creator="; ".join(strip_html(n.get("content")) for n in ft.get("name") or []),
             date="; ".join(strip_html(d.get("content")) for d in ft.get("date") or []),
             institution=f"Smithsonian Institution ({dnr.get('data_source') or row.get('unitCode') or ''})".replace(" ()", ""),
-            source_url=dnr.get("record_link") or "", image_url=media[0].get("content") or "",
+            source_url=dnr.get("record_link") or dnr.get("guid") or "", image_url=media[0].get("content") or "",
             rights=rights, query=query))
     return out
 
 
 def smithsonian_search(client: Client, query: str, limit: int) -> list[Candidate]:
     data = client.get_json(SI, params={"q": f"{query} AND online_media_type:Images AND media_usage:CC0",
-                                       "rows": limit * 2, "api_key": os.environ[SI_ENV]})
+                                       "rows": limit * 2},
+                           headers={"X-Api-Key": os.environ[SI_ENV]})  # api.data.gov accepts the key as a header
     return smithsonian_parse_search(data, query)[:limit]
 
 
@@ -72,5 +72,6 @@ def europeana_parse_search(data: dict, query: str = "") -> list[Candidate]:
 
 def europeana_search(client: Client, query: str, limit: int) -> list[Candidate]:
     data = client.get_json(EU, params={"query": query, "reusability": "open", "media": "true",
-                                       "qf": "TYPE:IMAGE", "rows": limit * 3, "wskey": os.environ[EU_ENV]})
+                                       "qf": "TYPE:IMAGE", "rows": limit * 3},
+                           headers={"X-Api-Key": os.environ[EU_ENV]})  # header, so the key never sits in a URL
     return europeana_parse_search(data, query)[:limit]

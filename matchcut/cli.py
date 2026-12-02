@@ -37,8 +37,9 @@ def _render_args(p):
     p.add_argument("--only", help="use exactly these candidate numbers, in this order (overrides the score bar)")
     p.add_argument("--min-coverage", type=float, default=0.55, help="min fraction of the frame the source must cover (default 0.55)")
     p.add_argument("--max-upscale", type=float, default=2.0, help="max enlargement of the source image (default 2.0)")
-    p.add_argument("--roundtrip", type=float, default=4.0,
-                   help="re-detect the shape in each aligned frame and skip it if off by more than this many px (default 4; 0 turns it off)")
+    p.add_argument("--roundtrip", type=float, default=0.016,
+                   help="re-detect the shape in each aligned frame; skip it if off by more than this fraction of the target radius "
+                        "(default 0.016, 4 px at 720 high; 0 turns it off)")
     p.add_argument("--crf", type=int, default=22, help="x264 quality start point (default 22)")
     p.add_argument("--max-mb", type=float, default=4.0, help="re-encode at a higher crf until the file is under this (default 4)")
     p.add_argument("--out", type=Path, help="output MP4 (default RUN/match-cut.mp4)")
@@ -54,7 +55,8 @@ def main(argv=None):
         for f in fns:
             f(p)
         if name in ("verify", "make"):
-            p.add_argument("--tolerance", type=float, default=6.0, help="px allowed between target and measured shape")
+            p.add_argument("--tolerance", type=float, default=0.025,
+                           help="allowed offset of measured centre and size, as a fraction of the target radius (default 0.025)")
     a = ap.parse_args(argv)
     run = a.run.resolve()
 
@@ -71,7 +73,10 @@ def main(argv=None):
     if a.cmd in ("verify", "make"):
         res = pipeline.verify(run, a.tolerance)
         if a.cmd == "make":
-            pipeline.clean(run)
+            if res["all_ok"]:
+                pipeline.clean(run)
+            else:
+                print("verify failed: candidates kept for a re-render with --drop; run `match-cut clean` when done")
         for r in res["cuts"]:
             print(json.dumps(r))
         print(f"frames {res['frames']}/{res['expected_frames']}; all within {res['tolerance_px']} px: {res['all_ok']}")
