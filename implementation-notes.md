@@ -76,8 +76,12 @@ Built 2026-12-02 from `BRIEF.md`.
 
 ## Not done or not tested
 
-- LoC: never live-tested past the block; its parser is tested on hand-built items
-  shaped like the live response seen before the block.
+- LoC: after the block lifted (18:46), three requests were recorded as fixtures:
+  one search and one item (a second item request returned nothing). The item says
+  "Rights status not evaluated", so it is dropped. The parser now picks the widest
+  image by its `#w=` fragment; the item-level list held only a 150 px thumbnail.
+  No LoC item has passed the licence rule in any test, and LoC has not run through
+  the full pipeline.
 - Smithsonian: parser tested on a response recorded with api.data.gov's public
   `DEMO_KEY`; never run through the full pipeline.
 - Europeana: no key, so its fixture is docs-derived and labelled that way.

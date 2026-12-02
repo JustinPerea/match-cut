@@ -3,6 +3,8 @@ recorded fixtures) and a search() that does the network calls."""
 
 from __future__ import annotations
 
+import re
+
 from .. import licence
 from ..http import Client, RateLimited
 from .base import Candidate, first, strip_html
@@ -236,7 +238,10 @@ def loc_parse_item(data: dict, query: str = "") -> Candidate | None:
     imgs = [u for u in (item.get("image_url") or []) if u]
     if not imgs:
         return None
-    img = imgs[-1].split("#")[0]  # largest is listed last
+    def width(u):  # URLs carry their size as a #h=..&w=.. fragment
+        m = re.search(r"[#&]w=(\d+)", u)
+        return int(m.group(1)) if m else 0
+    img = max(imgs, key=width).split("#")[0]
     return Candidate(
         source="loc", source_id=str(item.get("id") or data.get("id") or img).rstrip("/").split("/")[-1],
         title=strip_html(item.get("title")), creator=strip_html(item.get("contributor_names") or item.get("contributors")),

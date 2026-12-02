@@ -92,6 +92,24 @@ def test_loc_parse_rejects_no_known_restrictions():
     assert c and c.image_url == "https://tile.loc.gov/av.jpg" and c.source_id == "2016817976"
 
 
+def test_loc_recorded_search():
+    d = load("loc_search.json")
+    ids = keyless.loc_parse_search(d)
+    assert ids and all(u.startswith("http://www.loc.gov/item/") for u in ids)
+
+
+def test_loc_recorded_item_not_evaluated_is_dropped():
+    d = load("loc_item_2.json")
+    assert d["item"]["rights_advisory"].startswith("Rights status not evaluated")
+    assert keyless.loc_parse_item(d) is None
+
+
+def test_loc_picks_widest_image():
+    d = {"item": {"id": "x/1/", "rights_advisory": "Public domain",
+                  "image_url": ["https://tile.loc.gov/b.jpg#h=753&w=1024", "https://tile.loc.gov/a_150px.jpg#h=110&w=150"]}}
+    assert keyless.loc_parse_item(d).image_url == "https://tile.loc.gov/b.jpg"
+
+
 def test_loc_search_keeps_images_only():
     d = {"results": [{"id": "https://www.loc.gov/item/1/", "online_format": ["image"]},
                      {"id": "https://www.loc.gov/item/2/", "online_format": ["pdf"]}]}
