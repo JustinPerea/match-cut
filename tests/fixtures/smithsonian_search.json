@@ -1,0 +1,77 @@
+{
+ "_note": "DOCS-DERIVED, not a recorded response: shaped from https://edan.si.edu/openaccess/apidocs/ and the EDAN edanmdm schema. Replace with a recorded response once a match-cut/data-gov key exists.",
+ "status": 200,
+ "responseCode": 1,
+ "response": {
+  "rowCount": 2,
+  "rows": [
+   {
+    "id": "edanmdm-nnm_1985.0441.0001",
+    "title": "Coin, 1 Dollar, United States, 1799",
+    "unitCode": "NMAH",
+    "content": {
+     "descriptiveNonRepeating": {
+      "record_link": "https://collections.si.edu/search/detail/edanmdm:nmah_1",
+      "data_source": "National Museum of American History",
+      "metadata_usage": {
+       "access": "CC0"
+      },
+      "online_media": {
+       "mediaCount": 1,
+       "media": [
+        {
+         "type": "Images",
+         "content": "https://ids.si.edu/ids/deliveryService?id=NMAH-1",
+         "usage": {
+          "access": "CC0"
+         }
+        }
+       ]
+      }
+     },
+     "freetext": {
+      "name": [
+       {
+        "label": "Maker",
+        "content": "U.S. Mint"
+       }
+      ],
+      "date": [
+       {
+        "label": "Date made",
+        "content": "1799"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "edanmdm-npg_x",
+    "title": "Portrait medal",
+    "unitCode": "NPG",
+    "content": {
+     "descriptiveNonRepeating": {
+      "record_link": "https://collections.si.edu/search/detail/edanmdm:npg_x",
+      "data_source": "National Portrait Gallery",
+      "metadata_usage": {
+       "access": "Usage conditions apply"
+      },
+      "online_media": {
+       "mediaCount": 1,
+       "media": [
+        {
+         "type": "Images",
+         "content": "https://ids.si.edu/ids/deliveryService?id=NPG-1",
+         "usage": {
+          "access": "Usage conditions apply"
+         }
+        }
+       ]
+      }
+     },
+     "freetext": {}
+    }
+   }
+  ]
+ }
+}

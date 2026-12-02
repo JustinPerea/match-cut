@@ -1,0 +1,146 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn721607.ca.archive.org",
+    "dir": "/0/items/clevelandart-1916.975-tetradrachm-head-of"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn721607.ca.archive.org",
+    "dir": "/0/items/clevelandart-1916.975-tetradrachm-head-of"
+   }
+  ]
+ },
+ "created": 1796250415,
+ "d1": "ia600407.us.archive.org",
+ "d2": "ia800407.us.archive.org",
+ "dir": "/1/items/clevelandart-1916.975-tetradrachm-head-of",
+ "files": [
+  {
+   "name": "1916.975_full.jpg",
+   "source": "derivative",
+   "format": "JPEG",
+   "original": "1916.975_full.tif",
+   "mtime": "1647940933",
+   "size": "3964916",
+   "md5": "15f9857232aabb2da7a4b1684b844cf0",
+   "crc32": "9ed512c5",
+   "sha1": "946650ea2948dd3abc4386d49d1e8c596a06a353"
+  },
+  {
+   "name": "1916.975_full.tif",
+   "source": "original",
+   "mtime": "1647940817",
+   "size": "60827790",
+   "md5": "d046f398212663c5ad661597ec7d25e2",
+   "crc32": "a43f6f15",
+   "sha1": "67766e079be5a07071df0799386da2bc0343d00d",
+   "format": "TIFF"
+  },
+  {
+   "name": "1916.975_full_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "1916.975_full.tif",
+   "mtime": "1647940929",
+   "size": "16683",
+   "md5": "b28f7514a8a594d127dfc1c9adc8d485",
+   "crc32": "6dde3ed1",
+   "sha1": "6479202911df2bd123d3b3e03bf0b2fd7efa1b15"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1647940940",
+   "size": "6655",
+   "md5": "6762a21b487ed4198faf7222cdfcdd69",
+   "crc32": "343cd06c",
+   "sha1": "e074ab035f62feb1080fb7c7d130c97648d6b8be",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "clevelandart-1916.975-tetradrachm-head-of_archive.torrent",
+   "source": "metadata",
+   "btih": "9c203fac7c218e93c2bddf6203ffa29846259b5b",
+   "mtime": "1723543225",
+   "size": "5100",
+   "md5": "415d39cbc5d4050652af3634f8d2ded9",
+   "crc32": "1eed12fe",
+   "sha1": "c8cf63af20f9e656fe859e9fc93a03bb80844c77",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "clevelandart-1916.975-tetradrachm-head-of_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "6bdb5c1de2901a72f30146974d688061",
+   "summation": "md5"
+  },
+  {
+   "name": "clevelandart-1916.975-tetradrachm-head-of_meta.sqlite",
+   "source": "original",
+   "mtime": "1647940854",
+   "size": "28672",
+   "md5": "5423dc3ff38314c2be2ea7ca1221358b",
+   "crc32": "1b889753",
+   "sha1": "5993e6fea96ea6632819542a2cda20d046d953fc",
+   "format": "Metadata"
+  },
+  {
+   "name": "clevelandart-1916.975-tetradrachm-head-of_meta.xml",
+   "source": "original",
+   "mtime": "1723543223",
+   "size": "1656",
+   "md5": "f3015465b0b31aac9047ac91c8d62ad2",
+   "crc32": "d0c315f0",
+   "sha1": "4314b66a1a5fb4c1e7f97d551c97f3713ad78db3",
+   "format": "Metadata"
+  },
+  {
+   "name": "clevelandart-1916.975-tetradrachm-head-of_metadata.json",
+   "source": "original",
+   "mtime": "1647940832",
+   "size": "3003",
+   "md5": "b249f62a4e46bced0199641a2f165cdb",
+   "crc32": "8b9e80e9",
+   "sha1": "fcf305f937ea55d13c5eb735837de8ab9adf8866",
+   "format": "JSON"
+  }
+ ],
+ "files_count": 9,
+ "item_last_updated": 1723543225,
+ "item_size": 64854475,
+ "metadata": {
+  "identifier": "clevelandart-1916.975-tetradrachm-head-of",
+  "accession_number": "1916.975",
+  "collection": "clevelandart",
+  "credit": "Gift of J. H. Wade",
+  "culture": "Greek, Seleukid, minted at Antioch (Syria), reign of Antiochos V",
+  "date": "164–162 BCE",
+  "description": [
+   "Tetradrachm: Head of Antiochos V (obverse); Zeus (reverse), 164–162 BCE. Greek, Seleukid, minted at Antioch (Syria), reign of Antiochos V. Silver; diameter: 3.1 cm (1 1/4 in.). The Cleveland Museum of Art, Gift of J. H. Wade 1916.975",
+   "Thrust into power while still a child, Antiochos V used coinage to legitimize his tenuous control. On the obverse of this coin, Antiochos appears like many Hellenistic kings, with heavy hair curls and a diadem. On the reverse, a seated Zeus holds the goddess of victory, Nike, who crowns Antiochos’s name with a wreath, confirming his divine right to rule."
+  ],
+  "dimensions": "Diameter: 3.1 cm (1 1/4 in.)",
+  "last_update": "2024-08-13 06:00:05.021673",
+  "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "image",
+  "medium": "silver",
+  "scanner": "Internet Archive Python library 1.9.3",
+  "source_url": "https://clevelandart.org/art/1916.975",
+  "subject": "Greek and Roman Art",
+  "title": "Tetradrachm: Head of Antiochos V (obverse); Zeus (reverse)",
+  "uploader": "openaccess@clevelandart.org",
+  "publicdate": "2022-03-22 09:20:35",
+  "addeddate": "2022-06-13 18:26:58"
+ },
+ "server": "ia600407.us.archive.org",
+ "uniq": 1154660310,
+ "workable_servers": [
+  "ia600407.us.archive.org",
+  "ia800407.us.archive.org"
+ ]
+}

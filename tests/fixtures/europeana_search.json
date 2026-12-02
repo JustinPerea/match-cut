@@ -1,0 +1,62 @@
+{
+ "_note": "DOCS-DERIVED, not a recorded response: shaped from the Search API documentation (https://europeana.atlassian.net/wiki/spaces/EF/pages/2385739812/Search+API+Documentation). Replace with a recorded response once a match-cut/europeana key exists.",
+ "success": true,
+ "itemsCount": 3,
+ "totalResults": 3,
+ "items": [
+  {
+   "id": "/2048128/item_1",
+   "title": [
+    "Medal"
+   ],
+   "dcCreator": [
+    "Unknown maker"
+   ],
+   "year": [
+    "1650"
+   ],
+   "dataProvider": [
+    "Rijksmuseum"
+   ],
+   "rights": [
+    "http://creativecommons.org/publicdomain/mark/1.0/"
+   ],
+   "edmIsShownBy": [
+    "https://example.org/medal1.jpg"
+   ],
+   "guid": "https://www.europeana.eu/item/2048128/item_1"
+  },
+  {
+   "id": "/2048128/item_2",
+   "title": [
+    "Coin"
+   ],
+   "dataProvider": [
+    "Some Museum"
+   ],
+   "rights": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "edmIsShownBy": [
+    "https://example.org/coin2.jpg"
+   ],
+   "guid": "https://www.europeana.eu/item/2048128/item_2"
+  },
+  {
+   "id": "/2048128/item_3",
+   "title": [
+    "Plate"
+   ],
+   "dataProvider": [
+    "Other Museum"
+   ],
+   "rights": [
+    "http://creativecommons.org/licenses/by/4.0/"
+   ],
+   "edmIsShownBy": [
+    "https://example.org/plate3.jpg"
+   ],
+   "guid": "https://www.europeana.eu/item/2048128/item_3"
+  }
+ ]
+}

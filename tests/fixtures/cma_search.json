@@ -1,0 +1,216 @@
+{
+ "info": {
+  "total": 316,
+  "parameters": {
+   "skip": 0,
+   "limit": 3,
+   "q": "medal",
+   "has_image": "1",
+   "select": "accession_number,accession_number_sortable,cover_accession_number,department,classification_type,department,collection,gallery",
+   "search": "medal"
+  }
+ },
+ "data": [
+  {
+   "id": 153674,
+   "title": "Medal of Anne of Austria (obverse) and (reverse)",
+   "share_license_status": "CC0",
+   "url": "https://clevelandart.org/art/1987.195",
+   "creation_date": "1660",
+   "creators": [
+    {
+     "id": 7481,
+     "description": "Jean Warin (French, 1604–1672)",
+     "extent": null,
+     "qualifier": null,
+     "role": "artist",
+     "biography": null,
+     "name_in_original_language": null,
+     "birth_year": "1604",
+     "death_year": "1672",
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 1
+    }
+   ],
+   "culture": [
+    "France"
+   ],
+   "images": {
+    "annotation": null,
+    "web": {
+     "url": "https://openaccess-cdn.clevelandart.org/1987.195/1987.195_web.jpg",
+     "width": "900",
+     "height": "437",
+     "filesize": "233900",
+     "filename": "1987.195_web.jpg"
+    },
+    "print": {
+     "url": "https://openaccess-cdn.clevelandart.org/1987.195/1987.195_print.jpg",
+     "width": "3400",
+     "height": "1649",
+     "filesize": "2022698",
+     "filename": "1987.195_print.jpg"
+    },
+    "full": {
+     "url": "https://openaccess-cdn.clevelandart.org/1987.195/1987.195_full.tif",
+     "width": "6977",
+     "height": "3384",
+     "filesize": "70856192",
+     "filename": "1987.195_full.tif"
+    }
+   }
+  },
+  {
+   "id": 103075,
+   "title": "American Red Cross War Council Medal (reverse)",
+   "share_license_status": "CC0",
+   "url": "https://clevelandart.org/art/1921.1724.b",
+   "creation_date": "1920",
+   "creators": [
+    {
+     "id": 17017,
+     "description": "Daniel Chester French (American, 1850–1931)",
+     "extent": null,
+     "qualifier": null,
+     "role": "sculptor",
+     "biography": null,
+     "name_in_original_language": null,
+     "birth_year": "1850",
+     "death_year": "1931",
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 1
+    },
+    {
+     "id": 17380,
+     "description": "Medallic Art Company (American)",
+     "extent": null,
+     "qualifier": null,
+     "role": "maker",
+     "biography": null,
+     "name_in_original_language": null,
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 2
+    }
+   ],
+   "culture": [
+    "America"
+   ],
+   "images": {
+    "annotation": null,
+    "web": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724.b/1921.1724.b_web.jpg",
+     "width": "900",
+     "height": "833",
+     "filesize": "151811",
+     "filename": "1921.1724.b_web.jpg"
+    },
+    "print": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724.b/1921.1724.b_print.jpg",
+     "width": "3400",
+     "height": "3147",
+     "filesize": "2036033",
+     "filename": "1921.1724.b_print.jpg"
+    },
+    "full": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724.b/1921.1724.b_full.tif",
+     "width": "4229",
+     "height": "3914",
+     "filesize": "49685308",
+     "filename": "1921.1724.b_full.tif"
+    }
+   }
+  },
+  {
+   "id": 103073,
+   "title": "American Red Cross War Council Medal",
+   "share_license_status": "CC0",
+   "url": "https://clevelandart.org/art/1921.1724",
+   "creation_date": "1920",
+   "creators": [
+    {
+     "id": 17017,
+     "description": "Daniel Chester French (American, 1850–1931)",
+     "extent": null,
+     "qualifier": null,
+     "role": "sculptor",
+     "biography": null,
+     "name_in_original_language": null,
+     "birth_year": "1850",
+     "death_year": "1931",
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 1
+    },
+    {
+     "id": 17380,
+     "description": "Medallic Art Company (American)",
+     "extent": null,
+     "qualifier": null,
+     "role": "maker",
+     "biography": null,
+     "name_in_original_language": null,
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 2
+    }
+   ],
+   "culture": [
+    "America"
+   ],
+   "images": {
+    "annotation": null,
+    "web": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724/1921.1724_web.jpg",
+     "width": "900",
+     "height": "391",
+     "filesize": "159096",
+     "filename": "1921.1724_web.jpg"
+    },
+    "print": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724/1921.1724_print.jpg",
+     "width": "3400",
+     "height": "1478",
+     "filesize": "1132127",
+     "filename": "1921.1724_print.jpg"
+    },
+    "full": {
+     "url": "https://openaccess-cdn.clevelandart.org/1921.1724/1921.1724_full.tif",
+     "width": "8384",
+     "height": "3644",
+     "filesize": "91681388",
+     "filename": "1921.1724_full.tif"
+    }
+   }
+  },
+  {
+   "id": 124245,
+   "title": "La Vie",
+   "share_license_status": "Copyrighted",
+   "url": "https://clevelandart.org/art/1945.24",
+   "creation_date": "1903",
+   "creators": [
+    {
+     "id": 2160,
+     "description": "Pablo Picasso (Spanish, 1881–1973)",
+     "extent": null,
+     "qualifier": null,
+     "role": "artist",
+     "biography": "Pablo Ruiz Picasso (1881-1973), the most prolific and influential artist of the 20th century, shifted the emphasis of art from its traditional concern with beauty toward radical innovation. The son of an art teacher, Picasso demonstrated remarkable talents as a child and entered the royal art academy in Madrid at age sixteen. Less than a year later, he abandoned his studies and soon joined several avant-garde artist and anarchist groups in Barcelona and Paris. After passing through a succession of stylistic periods, most notably the Blue (1901-1904) and Rose (1904-1906) Periods, he collaborated with Georges Braque (1882-1963) in 1908 to invent Cubism, a revolutionary method of restructuring pictorial space. Picasso remained active until his death in 1973. Although his art still appears radical, many of his works are over one hundred years old. Cubism, perhaps the most important development in 20th-century art, was invented around 1908 by Pablo Picasso (1881-1973) and Georges Braque (1882-1963). The most revolutionary aspect of the style was not its obvious emphasis on geometric form; rather, it was the introduction of a radically new approach to configuring pictorial space. Since the Renaissance, artists had used various methods to create the illusion of distant space receding behind the canvas surface. The Cubists rejected that idea and collapsed space by compressing foreground, middle ground, and background into a continuous web of overlapping, intersecting planes. During the 1910s, other painters and sculptors embraced or adapted Cubism to their own ends. This revolutionary approach inspired a host of related movements and continues to influence the visual language of artists, architects, and designers throughout the world.",
+     "name_in_original_language": null,
+     "birth_year": "1881",
+     "death_year": "1973",
+     "use_in_caption": true,
+     "include_extent": false,
+     "weight": 1
+    }
+   ],
+   "culture": [
+    "Spain"
+   ],
+   "images": {}
+  }
+ ]
+}

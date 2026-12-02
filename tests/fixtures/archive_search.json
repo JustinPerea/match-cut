@@ -1,0 +1,43 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 54,
+  "params": {
+   "query": "(text:coin OR text:coin OR text__reviews:coin) AND mediatype:image AND (licenseurl:&quot;https\\:\\/\\/creativecommons.org/publicdomain/zero/1.0/&quot; OR licenseurl:&quot;http\\:\\/\\/creativecommons.org/publicdomain/zero/1.0/&quot;)",
+   "qin": "(coin) AND mediatype:image AND (licenseurl:&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot; OR licenseurl:&quot;http://creativecommons.org/publicdomain/zero/1.0/&quot;)",
+   "fields": "identifier,title,creator,date,licenseurl",
+   "wt": "json",
+   "rows": 3,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 314,
+  "start": 0,
+  "docs": [
+   {
+    "identifier": "clevelandart-2011.210.b-indo-greek-coin",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "Indo-Greek Coin"
+   },
+   {
+    "date": "1028-01-01T00:00:00Z",
+    "identifier": "clevelandart-2011.213-histamenon-of-romanu",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "Histamenon of Romanus III"
+   },
+   {
+    "creator": "Auguste Louis Lep\u00e8re (French, 1849\u20131918)",
+    "date": "1890-01-01T00:00:00Z",
+    "identifier": "clevelandart-1998.368-le-boulevard-au-coin",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "Le Boulevard, au coin du Fauborg Montmartre"
+   },
+   {
+    "identifier": "opencontext-10-coin-99-c-7-obverse",
+    "licenseurl": "http://creativecommons.org/licenses/by/4.0/",
+    "title": "recorded 2026-12-02 from a separate CC BY query"
+   }
+  ]
+ }
+}

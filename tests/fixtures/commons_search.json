@@ -1,0 +1,263 @@
+{
+ "batchcomplete": "",
+ "continue": {
+  "gsroffset": 4,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": {
+   "132550332": {
+    "pageid": 132550332,
+    "ns": 6,
+    "title": "File:2023 Medal pamiątkowy z okazji 34 Międzynarodowego Kongresu Wojsk Górskich (2).jpg",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4845778,
+      "width": 3352,
+      "height": 3308,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg/1920px-2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1600,
+      "thumbheight": 1579,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/5/55/2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg/1920px-2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1600,
+       "height": 1579,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/5/55/2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:2023_Medal_pami%C4%85tkowy_z_okazji_34_Mi%C4%99dzynarodowego_Kongresu_Wojsk_G%C3%B3rskich_(2).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/132550332",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "2023 Medal pamiątkowy z okazji 34 Międzynarodowego Kongresu Wojsk Górskich (2)",
+        "source": "mediawiki-metadata"
+       },
+       "DateTimeOriginal": {
+        "value": "2023-06-01 12:41:56",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jacek_Halicki\" title=\"User:Jacek Halicki\">Jacek Halicki</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   "131535028": {
+    "pageid": 131535028,
+    "ns": 6,
+    "title": "File:2023 Medal pamięci Emila Czecha (2).jpg",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 6723287,
+      "width": 3348,
+      "height": 4759,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg/1920px-2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1600,
+      "thumbheight": 2274,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg/1920px-2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1600,
+       "height": 2274,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2023_Medal_pami%C4%99ci_Emila_Czecha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:2023_Medal_pami%C4%99ci_Emila_Czecha_(2).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131535028",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "2023 Medal pamięci Emila Czecha (2)",
+        "source": "mediawiki-metadata"
+       },
+       "DateTimeOriginal": {
+        "value": "2023-05-04 22:07:31",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jacek_Halicki\" title=\"User:Jacek Halicki\">Jacek Halicki</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   "131608779": {
+    "pageid": 131608779,
+    "ns": 6,
+    "title": "File:2023 Medal pamięci Tadeusza Kutrzeby.jpg",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 10838624,
+      "width": 6556,
+      "height": 3376,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg/1920px-2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1600,
+      "thumbheight": 824,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg/3840px-2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg/1920px-2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1600,
+       "height": 824,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg/3840px-2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:2023_Medal_pami%C4%99ci_Tadeusza_Kutrzeby.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131608779",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "2023 Medal pamięci Tadeusza Kutrzeby",
+        "source": "mediawiki-metadata"
+       },
+       "DateTimeOriginal": {
+        "value": "2023-05-06 18:04:45",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jacek_Halicki\" title=\"User:Jacek Halicki\">Jacek Halicki</a> (designed by Zbigniew Kotyłło)",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   },
+   "83809259": {
+    "pageid": 83809259,
+    "ns": 6,
+    "title": "File:Portrait of Paul Trappen.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 21539954,
+      "width": 4263,
+      "height": 6514,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Portrait_of_Paul_Trappen.jpg/1920px-Portrait_of_Paul_Trappen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1600,
+      "thumbheight": 2445,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Portrait_of_Paul_Trappen.jpg/3840px-Portrait_of_Paul_Trappen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Portrait_of_Paul_Trappen.jpg/1920px-Portrait_of_Paul_Trappen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1600,
+       "height": 2445,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Portrait_of_Paul_Trappen.jpg/3840px-Portrait_of_Paul_Trappen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Portrait_of_Paul_Trappen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Paul_Trappen.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/83809259",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Portrait of Paul Trappen",
+        "source": "mediawiki-metadata"
+       },
+       "DateTimeOriginal": {
+        "value": "circa 1915<div style=\"display: none;\">date QS:P,+1915-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a href=\"https://en.wikipedia.org/wiki/Private_collection\" class=\"extiw\" title=\"en:Private collection\">Private collection</a><div style=\"display: none;\">institution QS:P195,somevalue,P3831,Q768717</div>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Unknown author<span style=\"display: none;\">Unknown author</span>, scan by <a href=\"//commons.wikimedia.org/wiki/User:Palauenc05\" title=\"User:Palauenc05\">Palauenc05</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

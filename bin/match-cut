@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs match-cut in its venv with -I (isolated mode): downloaded images are
+# untrusted data, so Python must not import from the current directory.
+here="$(cd "$(dirname "$0")/.." && pwd -P)"
+exec "$here/.venv/bin/python" -I -m matchcut "$@"

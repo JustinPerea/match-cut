@@ -1,0 +1,51 @@
+{
+ "preference": null,
+ "pagination": {
+  "total": 133423,
+  "limit": 3,
+  "offset": 0,
+  "total_pages": 44475,
+  "current_page": 1
+ },
+ "data": [
+  {
+   "_score": 41.49186,
+   "id": 154495,
+   "title": "Civil War Regalia of Major Levi Gheen McCauley",
+   "date_display": "1887",
+   "artist_display": "George Cope\nAmerican, 1855–1929",
+   "is_public_domain": true,
+   "image_id": "5bfd7409-b07d-dd6d-8f11-1ebb3ca034e5"
+  },
+  {
+   "_score": 40.094616,
+   "id": 14365,
+   "title": "Medal Commemorating James McNeill Whistler",
+   "date_display": "1905",
+   "artist_display": "Victor David Brenner (American, born Šiauliai, Russian Empire, now Lithuania, 1871–1924)",
+   "image_id": "a03ffd3b-e779-189f-6121-51484df85fc5",
+   "is_public_domain": false
+  },
+  {
+   "_score": 34.433598,
+   "id": 7512,
+   "title": "Medal Depicting Dionysos",
+   "date_display": "1930",
+   "artist_display": "Paul Manship (American, 1885–1966)",
+   "image_id": "553a4ffa-1c5c-2481-4725-dbcead75aa16",
+   "is_public_domain": false
+  }
+ ],
+ "info": {
+  "license_text": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu.",
+  "license_links": [
+   "https://creativecommons.org/publicdomain/zero/1.0/",
+   "https://www.artic.edu/terms"
+  ],
+  "version": "1.16"
+ },
+ "config": {
+  "iiif_url": "https://www.artic.edu/iiif/2",
+  "website_url": "https://www.artic.edu"
+ }
+}

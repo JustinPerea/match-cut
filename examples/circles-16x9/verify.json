@@ -1,0 +1,153 @@
+{
+  "video": "/Users/justinperea/Developer/tools/match-cut/examples/circles-16x9/match-cut.mp4",
+  "frames": 150,
+  "expected_frames": 150,
+  "tolerance_px": 6.0,
+  "all_ok": true,
+  "cuts": [
+    {
+      "index": 62,
+      "frame": 6,
+      "cx": 639.4,
+      "cy": 358.9,
+      "size": 250.4,
+      "score": 1.0,
+      "dx": -0.6,
+      "dy": -1.1,
+      "dsize": -1.6,
+      "ok": true
+    },
+    {
+      "index": 23,
+      "frame": 19,
+      "cx": 640.8,
+      "cy": 360.0,
+      "size": 252.5,
+      "score": 0.994,
+      "dx": 0.8,
+      "dy": 0.0,
+      "dsize": 0.5,
+      "ok": true
+    },
+    {
+      "index": 39,
+      "frame": 33,
+      "cx": 639.5,
+      "cy": 359.9,
+      "size": 252.3,
+      "score": 1.0,
+      "dx": -0.5,
+      "dy": -0.1,
+      "dsize": 0.3,
+      "ok": true
+    },
+    {
+      "index": 14,
+      "frame": 45,
+      "cx": 639.1,
+      "cy": 359.8,
+      "size": 252.8,
+      "score": 1.0,
+      "dx": -0.9,
+      "dy": -0.2,
+      "dsize": 0.8,
+      "ok": true
+    },
+    {
+      "index": 71,
+      "frame": 58,
+      "cx": 639.6,
+      "cy": 359.7,
+      "size": 252.1,
+      "score": 0.942,
+      "dx": -0.4,
+      "dy": -0.3,
+      "dsize": 0.1,
+      "ok": true
+    },
+    {
+      "index": 52,
+      "frame": 72,
+      "cx": 639.9,
+      "cy": 359.9,
+      "size": 252.0,
+      "score": 0.99,
+      "dx": -0.1,
+      "dy": -0.1,
+      "dsize": 0.0,
+      "ok": true
+    },
+    {
+      "index": 22,
+      "frame": 84,
+      "cx": 639.7,
+      "cy": 359.1,
+      "size": 253.4,
+      "score": 0.991,
+      "dx": -0.3,
+      "dy": -0.9,
+      "dsize": 1.4,
+      "ok": true
+    },
+    {
+      "index": 40,
+      "frame": 96,
+      "cx": 640.0,
+      "cy": 358.0,
+      "size": 253.8,
+      "score": 1.0,
+      "dx": 0.0,
+      "dy": -2.0,
+      "dsize": 1.8,
+      "ok": true
+    },
+    {
+      "index": 4,
+      "frame": 108,
+      "cx": 639.8,
+      "cy": 359.9,
+      "size": 252.2,
+      "score": 0.969,
+      "dx": -0.2,
+      "dy": -0.1,
+      "dsize": 0.2,
+      "ok": true
+    },
+    {
+      "index": 57,
+      "frame": 120,
+      "cx": 639.9,
+      "cy": 360.3,
+      "size": 252.7,
+      "score": 0.975,
+      "dx": -0.1,
+      "dy": 0.3,
+      "dsize": 0.7,
+      "ok": true
+    },
+    {
+      "index": 19,
+      "frame": 132,
+      "cx": 640.0,
+      "cy": 359.1,
+      "size": 251.6,
+      "score": 0.956,
+      "dx": -0.0,
+      "dy": -0.9,
+      "dsize": -0.4,
+      "ok": true
+    },
+    {
+      "index": 42,
+      "frame": 144,
+      "cx": 640.3,
+      "cy": 360.4,
+      "size": 252.5,
+      "score": 1.0,
+      "dx": 0.3,
+      "dy": 0.4,
+      "dsize": 0.5,
+      "ok": true
+    }
+  ]
+}
